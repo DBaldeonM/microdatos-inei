@@ -1,0 +1,754 @@
+{
+ "ambitos": [
+  {
+   "id": "hog",
+   "nombre": "Personas y hogares",
+   "que": "Encuestas a hogares: lo que vive la población (pobreza, salud, empleo, seguridad, uso del tiempo)."
+  },
+  {
+   "id": "eco",
+   "nombre": "Empresas y producción",
+   "que": "Encuestas y censos a empresas y unidades agropecuarias: ventas, empleo, producción."
+  },
+  {
+   "id": "ins",
+   "nombre": "Instituciones y servicios",
+   "que": "Censos, registros y encuestas a establecimientos: municipalidades, colegios, establecimientos de salud, comisarías."
+  }
+ ],
+ "familias": [
+  {
+   "id": "enaho",
+   "ambito": "hog",
+   "sigla": "ENAHO",
+   "nombre": "Encuesta Nacional de Hogares",
+   "que": "Encuesta continua sobre condiciones de vida: vivienda, educación, salud, empleo e ingresos, gastos, programas sociales y gobernabilidad. Es la base oficial para medir la pobreza monetaria.",
+   "unidades": "Hogar y persona (miembro del hogar). Los módulos de gasto y de bienes tienen varias filas por hogar (una por ítem).",
+   "cobertura": "Nacional, urbano y rural, 25 departamentos; el dominio 8 es Lima Metropolitana.",
+   "periodicidad": "Bases anuales y trimestrales; además, un panel que sigue a los mismos hogares hasta 5 años.",
+   "ojo": "Hay dos metodologías: la actual (desde 2004) y la anterior (1997–2003); no se comparan directamente. El panel es otra base, no la anual.",
+   "series": [
+    {
+     "id": "enaho_act",
+     "nombre": "Principal · metodología actual",
+     "tipo": "Principal",
+     "cat": "ENAHO Actualizada",
+     "patron": "^CONDICIONES DE VIDA Y POBREZA - ENAHO$"
+    },
+    {
+     "id": "enaho_ant",
+     "nombre": "Principal · metodología 1997–2003",
+     "tipo": "Histórica",
+     "cat": "ENAHO Anterior",
+     "patron": "^CONDICIONES DE VIDA Y POBREZA - ENAHO$"
+    },
+    {
+     "id": "enaho_panel1",
+     "nombre": "Panel 2002–2010",
+     "tipo": "Panel",
+     "cat": "ENAHO Actualizada",
+     "patron": "ENAHO PANEL"
+    },
+    {
+     "id": "enaho_panel2",
+     "nombre": "Panel 2007–2025 (ventanas de 5 años)",
+     "tipo": "Panel",
+     "cat": "ENAHO Anterior",
+     "patron": "ENAHO PANEL"
+    },
+    {
+     "id": "enaho_cenan",
+     "nombre": "Mediciones antropométricas (CENAN)",
+     "tipo": "Módulo especial",
+     "patron": "ANTROPOM"
+    },
+    {
+     "id": "enaho_emp",
+     "nombre": "Niveles de empleo (especializada)",
+     "tipo": "Histórica",
+     "patron": "NIVELES DE EMPLEO"
+    },
+    {
+     "id": "enaho_ei",
+     "nombre": "Empleo e ingreso",
+     "tipo": "Histórica",
+     "patron": "^EMPLEO E INGRESO - ENAHO$"
+    },
+    {
+     "id": "enaho_eiu",
+     "nombre": "Empleo e ingreso urbano",
+     "tipo": "Histórica",
+     "patron": "INGRESO URBANO"
+    },
+    {
+     "id": "enaho_eipv",
+     "nombre": "Empleo, ingreso, programa social y victimización",
+     "tipo": "Histórica",
+     "patron": "PROGRAMA SOCIAL Y VICTIMIZACION"
+    },
+    {
+     "id": "enaho_vic",
+     "nombre": "Hogares sobre victimización",
+     "tipo": "Histórica",
+     "patron": "HOGARES SOBRE VICTIMIZACION"
+    },
+    {
+     "id": "enaho_esad",
+     "nombre": "Educación, salud, demografía, empleo e ingresos",
+     "tipo": "Histórica",
+     "patron": "ASPECTOS DEMOGRAFICOS"
+    },
+    {
+     "id": "enaho_esps",
+     "nombre": "Educación, salud, programas sociales, empleo e ingresos",
+     "tipo": "Histórica",
+     "patron": "PROGRAMAS SOCIALES, EMPLEO"
+    },
+    {
+     "id": "enaho_vei",
+     "nombre": "Vivienda, empleo e ingreso",
+     "tipo": "Histórica",
+     "patron": "^VIVIENDA, EMPLEO E INGRESO"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Pobreza monetaria, acceso a servicios y cobertura de programas sociales por departamento; serie comparable desde 2004."
+    ],
+    [
+     "Investigación",
+     "Ingresos, informalidad y educación; el panel sigue a los mismos hogares y permite estudiar entradas y salidas de la pobreza."
+    ],
+    [
+     "Docencia",
+     "Datos reales de hogares y personas para describir, relacionar y estimar."
+    ]
+   ]
+  },
+  {
+   "id": "pobreza",
+   "ambito": "hog",
+   "sigla": "Pobreza",
+   "nombre": "Indicadores de pobreza (bases derivadas)",
+   "que": "Bases construidas por el INEI a partir de otras encuestas: pobreza multidimensional, vulnerabilidad a la pobreza y mapas de pobreza por distrito.",
+   "unidades": "Hogar o persona, según la base de origen; el mapa de pobreza trae estimaciones por distrito.",
+   "cobertura": "Nacional y departamental; el mapa, provincial y distrital.",
+   "periodicidad": "Ediciones puntuales.",
+   "ojo": "No son encuestas nuevas: combinan ENAHO, ENDES, ENAPRES, EPEN y censos. Conviene usarlas junto con su metodología.",
+   "series": [
+    {
+     "id": "pobmd",
+     "nombre": "Pobreza multidimensional",
+     "tipo": "Derivada",
+     "patron": "POBREZA MULTIDIMENSIONAL"
+    },
+    {
+     "id": "vulpob",
+     "nombre": "Vulnerabilidad económica a la pobreza monetaria",
+     "tipo": "Derivada",
+     "patron": "VULNERABILIDAD"
+    },
+    {
+     "id": "mapapob",
+     "nombre": "Mapa de pobreza",
+     "tipo": "Derivada",
+     "patron": "MAPA DE POBREZA"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Priorizar territorios con el mapa de pobreza distrital y el índice de pobreza multidimensional."
+    ],
+    [
+     "Investigación",
+     "Contrastar pobreza monetaria y multidimensional, y la vulnerabilidad de caer en pobreza."
+    ],
+    [
+     "Docencia",
+     "Indicadores compuestos y comparaciones entre regiones."
+    ]
+   ]
+  },
+  {
+   "id": "endes",
+   "ambito": "hog",
+   "sigla": "ENDES",
+   "nombre": "Encuesta Demográfica y de Salud Familiar",
+   "que": "Salud materno-infantil, fecundidad, planificación familiar, nutrición (peso, talla, anemia), violencia familiar y un cuestionario de salud para personas de 15 años a más (presión, IMC, consumo de frutas).",
+   "unidades": "Hogar; mujer de 15 a 49 años; nacimiento; niña o niño menor de 5 años; persona de 15 años a más del cuestionario de salud. Cada módulo tiene su propia unidad.",
+   "cobertura": "Nacional, urbano y rural, departamental; región natural (Lima Metropolitana, resto de costa, sierra, selva).",
+   "periodicidad": "Anual (base única por año).",
+   "ojo": "Los módulos se unen por HHID (hogar) o CASEID (mujer); peso y talla se registran en niños y en el cuestionario de salud por separado.",
+   "series": [
+    {
+     "id": "endes",
+     "nombre": "ENDES",
+     "tipo": "Principal",
+     "patron": "ENDES"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Seguimiento de anemia, desnutrición crónica y salud materno-infantil por región, con serie anual."
+    ],
+    [
+     "Investigación",
+     "Fecundidad, planificación familiar, violencia familiar y enfermedades no transmisibles (presión arterial, IMC)."
+    ],
+    [
+     "Docencia",
+     "Mediciones reales (peso, talla, hemoglobina) para modelos e inferencia."
+    ]
+   ]
+  },
+  {
+   "id": "empleo",
+   "ambito": "hog",
+   "sigla": "EPE / EPEN",
+   "nombre": "Encuesta Permanente de Empleo",
+   "que": "Mercado laboral: ocupación, desempleo, horas, ingresos, informalidad. Desde 2022 es la EPEN (nacional); antes, la EPE solo de Lima Metropolitana y Callao.",
+   "unidades": "Persona de 14 años a más en hogares (población en edad de trabajar).",
+   "cobertura": "Lima Metropolitana y Callao; capitales de departamento y ciudades principales; departamentos.",
+   "periodicidad": "Lima: trimestre móvil (una base cada mes). Ciudades: trimestral y anual. Departamentos: anual.",
+   "ojo": "En la EPEN Ciudades cada módulo es una ciudad con las mismas variables. La EPE antigua (2001–2022) y la EPEN no son la misma serie.",
+   "series": [
+    {
+     "id": "epen_lima",
+     "nombre": "EPEN Lima Metropolitana y Callao",
+     "tipo": "Principal",
+     "patron": "^EPEN – LIMA"
+    },
+    {
+     "id": "epen_ciu",
+     "nombre": "EPEN Ciudades",
+     "tipo": "Principal",
+     "patron": "^EPEN – CIUDADES"
+    },
+    {
+     "id": "epen_dep",
+     "nombre": "EPEN Departamentos",
+     "tipo": "Principal",
+     "patron": "^EPEN – DEPARTAMENTOS"
+    },
+    {
+     "id": "epe_lima",
+     "nombre": "EPE Lima Metropolitana y Callao (antigua)",
+     "tipo": "Histórica",
+     "patron": "^EPE – LIMA"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Desempleo, subempleo e informalidad con frecuencia mensual (Lima) y trimestral (ciudades)."
+    ],
+    [
+     "Investigación",
+     "Dinámica del empleo y de los ingresos por ciudad."
+    ],
+    [
+     "Sector privado",
+     "Mercado laboral y salarios para decisiones de localización y remuneración."
+    ]
+   ]
+  },
+  {
+   "id": "enapres",
+   "ambito": "hog",
+   "sigla": "ENAPRES",
+   "nombre": "Encuesta Nacional de Programas Presupuestales",
+   "que": "Indicadores de los programas presupuestales del Estado: seguridad ciudadana (victimización, percepción de inseguridad), salud, telecomunicaciones, discapacidad, seguridad vial, cultura y protección al consumidor.",
+   "unidades": "Hogar y persona; el capítulo de seguridad ciudadana se aplica a personas de 15 años a más.",
+   "cobertura": "Nacional, urbano y rural, departamental.",
+   "periodicidad": "Anual.",
+   "ojo": "Cada capítulo es un módulo con su propia población (por ejemplo, el 600 es solo urbano y para 15 años a más).",
+   "series": [
+    {
+     "id": "enapres",
+     "nombre": "ENAPRES",
+     "tipo": "Principal",
+     "patron": "ENAPRES"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Indicadores de los programas presupuestales: victimización, percepción de inseguridad, acceso a servicios y telecomunicaciones."
+    ],
+    [
+     "Investigación",
+     "Relación entre victimización y percepción de inseguridad por ciudad y región."
+    ],
+    [
+     "Docencia",
+     "Proporciones y asociación entre eventos con datos de seguridad ciudadana."
+    ]
+   ]
+  },
+  {
+   "id": "tiempo",
+   "ambito": "hog",
+   "sigla": "ENUT · ENARES",
+   "nombre": "Uso del tiempo y relaciones sociales",
+   "que": "ENUT: cuánto tiempo dedica cada persona a trabajo remunerado, tareas del hogar y cuidado. ENARES: violencia y relaciones en la familia, en la escuela y hacia las mujeres.",
+   "unidades": "Persona del hogar (ENUT, con diario de actividades); mujeres, niñas, niños y adolescentes (ENARES).",
+   "cobertura": "Nacional, urbano y rural.",
+   "periodicidad": "Ocasional: ENUT 2010 y 2024; ENARES 2013, 2015, 2019 y 2024.",
+   "ojo": "En el diario de la ENUT cada fila es un intervalo de 10 minutos; las horas por persona se calculan sumando filas.",
+   "series": [
+    {
+     "id": "enut",
+     "nombre": "ENUT – Uso del tiempo",
+     "tipo": "Principal",
+     "patron": "USO DEL TIEMPO"
+    },
+    {
+     "id": "enares",
+     "nombre": "ENARES – Relaciones sociales",
+     "tipo": "Principal",
+     "patron": "RELACIONES SOCIALES"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Medir el trabajo doméstico y de cuidado no remunerado, y la violencia en la familia y la escuela."
+    ],
+    [
+     "Investigación",
+     "Brechas de género en el uso del tiempo y su cambio entre ediciones."
+    ],
+    [
+     "Docencia",
+     "Variables de duración (horas) y comparación entre grupos."
+    ]
+   ]
+  },
+  {
+   "id": "poblaciones",
+   "ambito": "hog",
+   "sigla": "Especializadas",
+   "nombre": "Poblaciones y temas específicos",
+   "que": "Encuestas a un grupo o tema puntual: población venezolana, discapacidad, trabajo infantil, personas LGBTI, victimización, lectura, habilidades para el trabajo y egresados universitarios.",
+   "unidades": "Persona del grupo encuestado (y su hogar).",
+   "cobertura": "Varía: nacional o ciudades principales.",
+   "periodicidad": "Una o dos ediciones.",
+   "ojo": "Al ser de una sola edición, sirven para un caso, no para comparar años.",
+   "series": [
+    {
+     "id": "enpove",
+     "nombre": "ENPOVE – Población venezolana",
+     "tipo": "Especializada",
+     "patron": "POBLACIÓN VENEZOLANA QUE RESIDE"
+    },
+    {
+     "id": "venez24",
+     "nombre": "Hogares de población venezolana",
+     "tipo": "Especializada",
+     "patron": "HOGARES DIRIGIDA A LA POBLACIÓN VENEZOLANA"
+    },
+    {
+     "id": "enedis",
+     "nombre": "ENEDIS – Discapacidad",
+     "tipo": "Especializada",
+     "patron": "DISCAPACIDAD"
+    },
+    {
+     "id": "eti",
+     "nombre": "ETI – Trabajo infantil",
+     "tipo": "Especializada",
+     "patron": "TRABAJO INFANTIL"
+    },
+    {
+     "id": "victim",
+     "nombre": "Victimización (especializada)",
+     "tipo": "Especializada",
+     "patron": "ESPECIALIZADA SOBRE VICTIMIZACIÓN$"
+    },
+    {
+     "id": "lgbti",
+     "nombre": "Encuesta virtual LGBTI",
+     "tipo": "Especializada",
+     "patron": "LGBTI"
+    },
+    {
+     "id": "lectura",
+     "nombre": "ENL – Lectura",
+     "tipo": "Especializada",
+     "patron": "LECTURA"
+    },
+    {
+     "id": "habil",
+     "nombre": "Habilidades para el trabajo",
+     "tipo": "Especializada",
+     "patron": "HABILIDADES"
+    },
+    {
+     "id": "egres",
+     "nombre": "Egresados universitarios",
+     "tipo": "Especializada",
+     "patron": "EGRESADOS"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Diagnóstico de poblaciones específicas: migrantes venezolanos, personas con discapacidad, trabajo infantil."
+    ],
+    [
+     "Investigación",
+     "Líneas de base para grupos poco cubiertos por las encuestas generales."
+    ],
+    [
+     "Docencia",
+     "Diseño muestral cuando la población es difícil de ubicar."
+    ]
+   ]
+  },
+  {
+   "id": "gasto",
+   "ambito": "hog",
+   "sigla": "ENAPREF",
+   "nombre": "Presupuestos familiares y gasto",
+   "que": "Gasto detallado de los hogares para actualizar la canasta del índice de precios.",
+   "unidades": "Hogar y gasto (varias filas por hogar).",
+   "cobertura": "Ciudades principales y nacional urbano, según la edición.",
+   "periodicidad": "Cada 10 años aproximadamente.",
+   "ojo": "Los módulos de gasto son muy grandes: una fila por producto comprado.",
+   "series": [
+    {
+     "id": "enapref20",
+     "nombre": "ENAPREF 2019–2020",
+     "tipo": "Principal",
+     "patron": "2019 - 2020"
+    },
+    {
+     "id": "enapref09",
+     "nombre": "ENAPREF 2008–2009",
+     "tipo": "Histórica",
+     "patron": "2008 - 2009"
+    },
+    {
+     "id": "enaprom",
+     "nombre": "ENAPROM 1994 – Ingresos y gastos",
+     "tipo": "Histórica",
+     "patron": "ENAPROM"
+    },
+    {
+     "id": "enco",
+     "nombre": "ENCO 2006 – Encuesta continua",
+     "tipo": "Histórica",
+     "patron": "ENCO"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Estructura del gasto de los hogares, base de la canasta del índice de precios."
+    ],
+    [
+     "Investigación",
+     "Patrones de consumo y su cambio entre 2008–2009 y 2019–2020."
+    ],
+    [
+     "Sector privado",
+     "Dimensionar el gasto de los hogares por tipo de producto y ciudad."
+    ]
+   ]
+  },
+  {
+   "id": "empresas",
+   "ambito": "eco",
+   "sigla": "EEA y otras",
+   "nombre": "Empresas",
+   "que": "Estructura económica de las empresas: producción, ventas, costos, empleo y valor agregado por actividad; además, micro y pequeña empresa, innovación y victimización a empresas.",
+   "unidades": "Empresa (cada formulario por actividad económica es un módulo).",
+   "cobertura": "Nacional, empresas formales del directorio del INEI.",
+   "periodicidad": "EEA anual; las demás, ediciones puntuales.",
+   "ojo": "En la EEA hay un formulario por sector (comercio, construcción, hospedaje…); no todas las empresas están en todos.",
+   "series": [
+    {
+     "id": "eea",
+     "nombre": "EEA – Encuesta Económica Anual",
+     "tipo": "Principal",
+     "patron": "ECONÓMICA ANUAL"
+    },
+    {
+     "id": "cenec",
+     "nombre": "V Censo Nacional Económico",
+     "tipo": "Censo",
+     "patron": "CENSO NACIONAL ECONÓMICO"
+    },
+    {
+     "id": "ene",
+     "nombre": "Encuesta Nacional de Empresas",
+     "tipo": "Especializada",
+     "patron": "^ENCUESTA NACIONAL DE EMPRESAS$"
+    },
+    {
+     "id": "emype",
+     "nombre": "EMYPE – Micro y pequeña empresa",
+     "tipo": "Especializada",
+     "patron": "EMYPE"
+    },
+    {
+     "id": "innov",
+     "nombre": "Innovación en la manufactura",
+     "tipo": "Especializada",
+     "patron": "INNOVACIÓN"
+    },
+    {
+     "id": "vicemp",
+     "nombre": "Victimización a empresas",
+     "tipo": "Especializada",
+     "patron": "VICTIMIZACIÓN A EMPRESAS"
+    },
+    {
+     "id": "covid",
+     "nombre": "Impacto del COVID-19 en las empresas",
+     "tipo": "Especializada",
+     "patron": "COVID"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Producción, empleo y valor agregado por sector; insumo de las cuentas nacionales."
+    ],
+    [
+     "Sector privado",
+     "Estructura de ventas y costos por actividad como referencia sectorial."
+    ],
+    [
+     "Investigación",
+     "Innovación, micro y pequeña empresa, e impacto del COVID-19 en las empresas."
+    ]
+   ]
+  },
+  {
+   "id": "agro",
+   "ambito": "eco",
+   "sigla": "ENA · CENAGRO",
+   "nombre": "Agro",
+   "que": "Producción agrícola y pecuaria, superficie sembrada y cosechada, prácticas y características de los productores.",
+   "unidades": "Unidad agropecuaria y productor; varias filas por cultivo o especie.",
+   "cobertura": "Nacional y departamental; el CENAGRO es censal (todas las unidades).",
+   "periodicidad": "ENA anual; CENAGRO 2012; encuesta a hogares rurales 2014.",
+   "ojo": "El CENAGRO 2012 viene por departamento (un periodo por departamento).",
+   "series": [
+    {
+     "id": "ena",
+     "nombre": "ENA – Encuesta Nacional Agropecuaria",
+     "tipo": "Principal",
+     "patron": "^ENCUESTA NACIONAL AGROPECUARIA$"
+    },
+    {
+     "id": "cenagro",
+     "nombre": "CENAGRO 2012",
+     "tipo": "Censo",
+     "patron": "^CENSO NACIONAL AGROPECUARIO - CENAGRO$"
+    },
+    {
+     "id": "cenagro_h",
+     "nombre": "CENAGRO 2012 – hojas complementarias",
+     "tipo": "Censo",
+     "patron": "HOJAS DE INFORMACIÓN"
+    },
+    {
+     "id": "rural14",
+     "nombre": "Hogares rurales (provincial) 2014",
+     "tipo": "Especializada",
+     "patron": "HOGARES RURALES"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Producción, rendimientos, crédito y asistencia técnica de los productores agropecuarios."
+    ],
+    [
+     "Investigación",
+     "Factores del rendimiento agrícola: riego, prácticas, asociatividad."
+    ],
+    [
+     "Sector privado",
+     "Oferta agrícola y pecuaria por región y cultivo."
+    ]
+   ]
+  },
+  {
+   "id": "salud_est",
+   "ambito": "ins",
+   "sigla": "Establecimientos de salud",
+   "nombre": "Salud: establecimientos y estadísticas vitales",
+   "que": "Encuestas a establecimientos de salud (atención obstétrica y neonatal, control de crecimiento), satisfacción de usuarios, prevalencia de tuberculosis y registros de nacimientos.",
+   "unidades": "Establecimiento de salud, usuario atendido o nacimiento, según la base.",
+   "cobertura": "Nacional; establecimientos del MINSA y otros.",
+   "periodicidad": "Ediciones puntuales (2009–2015).",
+   "ojo": "La unidad no es el hogar: cada fila es un establecimiento o una atención.",
+   "series": [
+    {
+     "id": "obst",
+     "nombre": "Establecimientos con funciones obstétricas y neonatales",
+     "tipo": "Especializada",
+     "patron": "FUNCIONES OBSTÉTRICAS"
+    },
+    {
+     "id": "cred",
+     "nombre": "Establecimientos: control de crecimiento en menores",
+     "tipo": "Especializada",
+     "patron": "CONTROL DE CRECIMIENTO"
+    },
+    {
+     "id": "ensusalud",
+     "nombre": "ENSUSALUD – Satisfacción de usuarios",
+     "tipo": "Especializada",
+     "patron": "ENSUSALUD"
+    },
+    {
+     "id": "tbc",
+     "nombre": "Prevalencia de tuberculosis",
+     "tipo": "Especializada",
+     "patron": "TUBERCULOSIS"
+    },
+    {
+     "id": "nutri",
+     "nombre": "Composición nutricional de alimentos",
+     "tipo": "Especializada",
+     "patron": "COMPOSICIÓN NUTRICIONAL"
+    },
+    {
+     "id": "vitales",
+     "nombre": "Estadísticas vitales: nacimientos",
+     "tipo": "Registro",
+     "patron": "NACIMIENTOS"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Capacidad de los establecimientos (atención obstétrica, control de crecimiento) y satisfacción de los usuarios."
+    ],
+    [
+     "Investigación",
+     "Calidad de la atención y su relación con resultados de salud."
+    ],
+    [
+     "Docencia",
+     "Bases donde la unidad es el establecimiento, no la persona."
+    ]
+   ]
+  },
+  {
+   "id": "educacion",
+   "ambito": "ins",
+   "sigla": "ENEDU y censos",
+   "nombre": "Educación: instituciones y censos",
+   "que": "Encuesta a instituciones educativas (infraestructura, docentes, servicios), censo de infraestructura educativa y censo universitario.",
+   "unidades": "Institución educativa, local escolar o universidad y sus estudiantes.",
+   "cobertura": "Nacional.",
+   "periodicidad": "ENEDU anual (2009–2021); censos en 2010 y 2013.",
+   "ojo": "La unidad es el colegio o la universidad, no el estudiante (salvo en el censo universitario).",
+   "series": [
+    {
+     "id": "enedu",
+     "nombre": "Encuesta Nacional a Instituciones Educativas",
+     "tipo": "Principal",
+     "patron": "INSTITUCIONES EDUCATIVAS"
+    },
+    {
+     "id": "cie",
+     "nombre": "Censo de Infraestructura Educativa 2013",
+     "tipo": "Censo",
+     "patron": "INFRAESTRUCTURA EDUCATIVA"
+    },
+    {
+     "id": "univ",
+     "nombre": "II Censo Nacional Universitario 2010",
+     "tipo": "Censo",
+     "patron": "UNIVERSITARIO"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Infraestructura y servicios de los colegios (agua, electricidad, internet) para priorizar inversión."
+    ],
+    [
+     "Investigación",
+     "Condiciones de la oferta educativa y su relación con los resultados."
+    ],
+    [
+     "Docencia",
+     "Diferencia entre censo y muestra."
+    ]
+   ]
+  },
+  {
+   "id": "estado",
+   "ambito": "ins",
+   "sigla": "RENAMU y censos",
+   "nombre": "Gobiernos locales, seguridad y mercados",
+   "que": "Registro anual de municipalidades (gestión, servicios, personal, presupuesto), censos de comisarías, población penitenciaria y mercados de abastos, y denuncias de delitos.",
+   "unidades": "Municipalidad, comisaría, interno, mercado o denuncia.",
+   "cobertura": "Censal: todas las unidades del país.",
+   "periodicidad": "RENAMU anual; los censos y registros, ediciones puntuales.",
+   "ojo": "Son censos y registros, no muestras: no hay error de muestreo, pero sí de registro.",
+   "series": [
+    {
+     "id": "renamu",
+     "nombre": "RENAMU – Municipalidades",
+     "tipo": "Registro",
+     "patron": "^REGISTRO NACIONAL DE MUNICIPALIDADES"
+    },
+    {
+     "id": "renamu_cp",
+     "nombre": "RENAMU – Centros poblados",
+     "tipo": "Registro",
+     "patron": "CENTROS POBLADOS"
+    },
+    {
+     "id": "comis",
+     "nombre": "Censo Nacional de Comisarías",
+     "tipo": "Censo",
+     "patron": "COMISARIAS"
+    },
+    {
+     "id": "penit",
+     "nombre": "Censo de Población Penitenciaria 2016",
+     "tipo": "Censo",
+     "patron": "PENITENCIARIA"
+    },
+    {
+     "id": "denun",
+     "nombre": "Denuncias de delitos y faltas",
+     "tipo": "Registro",
+     "patron": "DENUNCIAS"
+    },
+    {
+     "id": "cenama",
+     "nombre": "CENAMA – Mercados de abastos 2016",
+     "tipo": "Censo",
+     "patron": "CENAMA"
+    }
+   ],
+   "usos": [
+    [
+     "Política pública",
+     "Gestión municipal (servicios, personal, presupuesto) y seguridad (comisarías, denuncias) con cobertura censal y serie anual."
+    ],
+    [
+     "Investigación",
+     "Capacidades de los gobiernos locales y su relación con indicadores del distrito."
+    ],
+    [
+     "Docencia",
+     "Trabajo con censos y registros administrativos, sin error de muestreo."
+    ]
+   ]
+  }
+ ]
+}
