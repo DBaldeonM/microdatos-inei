@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: catálogo de referencia para planificar un curso con datos reales
+/* VOICE work: catálogo de referencia de los microdatos del INEI
    IDEA el índice de un archivo: ámbito > familia > serie > año > periodo > módulo > variable
    PICTURE mapa de cobertura: cada familia (desplegable a sus series) por año, coloreado por periodicidad
    COLOUR banda cielo #4fb3e8, blanco, tinta #10223a, naranja #ff7a1a para lo seleccionado; noche #0b1726
@@ -86,7 +86,8 @@ h2{font-size:clamp(22px,2.6vw,28px)}
 .ojo{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin-top:12px}
 .casos{background:var(--panel);border-radius:10px;padding:14px 16px}
 .casos h4{margin:0 0 8px;font:600 15px Outfit,sans-serif}
-.casos p{margin:6px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.casos p{margin:8px 0;display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px}
+.casos b{justify-self:start}
 .casos b{background:var(--ink);color:var(--bg);border-radius:5px;padding:0 6px;font-size:12px;height:fit-content;white-space:nowrap}
 .pd{margin-top:22px}
 .pdh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
@@ -323,7 +324,7 @@ function ficha(f, s){
     </dl>
     <div class="ojo"><b>Ojo:</b> ${esc(f.ojo)}</div>
   </div>
-  <div class="casos"><h4>Casos para EST145</h4>${f.casos.map(c => `<p><b>Cap. ${esc(c[0])}</b><span>${esc(c[1])}</span></p>`).join("")}
+  <div class="casos"><h4>Usos posibles</h4>${(f.usos || []).map(c => `<p><b>${esc(c[0])}</b><span>${esc(c[1])}</span></p>`).join("")}
     <p class="muted" style="display:block;margin-top:10px">${serVis(f).length} de ${f.series.length} serie(s) con datos desde ${DESDE}: ${serVis(f).map(x => esc(x.nombre)).join(" · ")}</p></div>`;
 }
 
