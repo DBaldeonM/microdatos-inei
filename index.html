@@ -91,7 +91,7 @@ h2{font-size:clamp(22px,2.6vw,28px)}
 .ficha dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:12px 0 0}
 .ficha dt{color:var(--soft);font-size:13px;padding-top:1px}
 .ficha dd{margin:0}
-.ojo{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin-top:12px}
+.uds{list-style:none;margin:0;padding:0}.uds li{margin:0 0 2px}.uds b{font-weight:600}.inf{font-size:11px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-left:6px;white-space:nowrap}.ficha dd .muted{font-size:13px}
 .casos{background:var(--panel);border-radius:10px;padding:14px 16px}
 .casos h4{margin:0 0 8px;font:600 15px Outfit,sans-serif}
 .casos p{margin:8px 0;display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px}
@@ -225,7 +225,7 @@ function init(){
   $("leg").innerHTML = PER.map(p => `<span><i class="sw" style="background:var(${p[1]})"></i>${esc(p[0])}</span>`).join("");
   const [fa, fm, fd] = (C.actualizado || "").split("-").map(Number);
   const MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-  $("pie").insertAdjacentHTML("beforeend", (fa ? `<br>Actualizado al ${fd} de ${MES[fm - 1]} de ${fa}.` : "") + "<br>La unidad estadística de cada módulo es referencial; confírmala en el diccionario del INEI.");
+  $("pie").insertAdjacentHTML("beforeend", (fa ? `<br>Actualizado al ${fd} de ${MES[fm - 1]} de ${fa}.` : "") + "<br>Las unidades se revisaron con las fichas técnicas y los diccionarios del INEI; las marcadas como inferidas deben confirmarse en el diccionario.");
   mapa();
   elegir({fam: "enaho"});
   $("q").addEventListener("input", buscar);
@@ -327,7 +327,7 @@ function pintar(){
   const grupos = [...new Set(ps.map(x => x.per))].sort((a, b) => RANK[a] - RANK[b]);
   $("c-per").innerHTML = grupos.map(gp => `<div class="g"><i class="sw" style="background:${color(RANK[gp])};width:10px;height:10px"></i> ${esc(gp)}</div>` + ps.map((x, i) => [x, i]).filter(t => t[0].per === gp).map(([x, i]) =>
     `<button data-k="per" data-v="${i}" aria-pressed="${i === st.per}">${esc(x.p)}<small>${/^unico$/i.test(x.p) ? "base anual completa · " : ""}${x.mods.length || x.nmods || 0} módulo(s)${x.cod ? " · código " + esc(x.cod) : ""}</small></button>`).join("")).join("");
-  ficha(f, s); detalle(f, s, p);
+  ficha(f, s, p); detalle(f, s, p);
 }
 document.querySelector(".x").addEventListener("click", e => {
   const b = e.target.closest("button[data-k]"); if (!b) return;
@@ -338,18 +338,52 @@ document.querySelector(".x").addEventListener("click", e => {
   else elegir({fam: st.fam, ser: st.ser, ani: st.ani, per: +v});
 });
 
-function ficha(f, s){
-  const yt = Object.keys(s.anios), per = [...new Set(ys(s).flatMap(y => s.anios[y]).map(p => p.per))].sort((a, b) => RANK[a] - RANK[b]);
+const MES = {ene: "enero", ener: "enero", feb: "febrero", mar: "marzo", abr: "abril", may: "mayo", jun: "junio", jul: "julio", ago: "agosto", set: "setiembre", sep: "setiembre", oct: "octubre", nov: "noviembre", dic: "diciembre"};
+const TRIM = {1: "enero a marzo", 2: "abril a junio", 3: "julio a setiembre", 4: "octubre a diciembre"};
+const meses = t => (t.toLowerCase().match(/\b(ener|ene|feb|mar|abr|may|jun|jul|ago|set|sep|oct|nov|dic)\b/g) || []).map(m => MES[m]);
+function periodoTxt(s, y, p){
+  const t = p.p, ms = meses(t), anios = Object.keys(s.anios);
+  let d;
+  if (p.per === "Trimestre móvil")
+    d = `${ms.length >= 3 ? `De ${ms[0]} a ${ms[ms.length - 1]} (${y})` : "Tres meses seguidos"}: base de trimestre móvil. Cada mes sale una base que avanza un mes, así que dos bases seguidas comparten dos meses: no se suman ni se tratan como independientes.`;
+  else if (p.per === "Trimestral") {
+    const q = (t.match(/trimestre\s*(\d)/i) || [])[1], r = q ? TRIM[q] : (ms.length ? `${ms[0]} a ${ms[ms.length - 1]}` : "");
+    d = `${r ? "De " + r + " de " + y : "Trimestre de " + y}: entrevistas de esos tres meses.`;
+  } else if (p.per === "Panel") {
+    const ys = t.match(/\d{4}/g) || [];
+    d = ys.length >= 2 ? `Panel ${ys[0]}–${ys[ys.length - 1]}: los mismos hogares y personas entrevistados en varios años. Sirve para estudiar cambios (por ejemplo, entradas y salidas de la pobreza); para el nivel de un año usa la base anual.`
+      : `Submuestra panel${ms.length ? " (" + ms.join(", ") + ")" : ""}: hogares que se vuelven a entrevistar para seguir sus cambios.`;
+  } else if (p.per === "Por ámbito geográfico")
+    d = `Base de ${t} (${y}): se publica una base por departamento; para el total nacional hay que unirlas.`;
+  else {
+    const extra = /^(anual|unico|nacional|anual - \(ene-dic\)|nacional anual ene-dic)$/i.test(t) ? "" : ` (${t})`;
+    const salteada = anios.length === 1 || (anios.length <= 6 && anios.some((a, i) => i && +a - +anios[i - 1] > 1));   // encuesta ocasional
+    d = salteada ? `Edición ${y}${extra}.` + (anios.length === 1 ? " Esta serie tiene una sola edición." : ` Ediciones de esta serie: ${anios.join(", ")}.`)
+      : /unico/i.test(t) ? `Base única de ${y}: reúne todas las entrevistas del año.`
+      : ms.length >= 2 ? `De ${ms[0]} a ${ms[ms.length - 1]} de ${y}: base anual con todo el año.`
+      : `Base anual de ${y}${extra}.`;
+  }
+  const otros = [...new Set(s.anios[y].map(x => x.per))].filter(x => x !== p.per).sort((a, b) => RANK[a] - RANK[b]);
+  return d + (otros.length ? ` Ese año también hay: ${otros.join(", ").toLowerCase()}.` : "");
+}
+function unidadesTxt(p){
+  if (!p.mods.length) return `<span class="muted">Sin módulos listados para este periodo.</span>`;
+  const c = new Map();
+  p.mods.forEach(m => { const k = m[5] || "Por confirmar", e = c.get(k) || {n: 0, inf: false}; e.n++; e.inf = e.inf || m[6] === "i"; c.set(k, e); });
+  const L = [...c.entries()].sort((a, b) => b[1].n - a[1].n), top = L.slice(0, 6);
+  return `<ul class="uds">${top.map(([u, e]) => `<li>${esc(u)} <span class="muted">· ${e.n} módulo${e.n > 1 ? "s" : ""}</span>${e.inf ? `<span class="inf">inferida</span>` : ""}</li>`).join("")}${L.length > 6 ? `<li class="muted">y ${L.length - 6} unidad(es) más: ver la tabla de módulos.</li>` : ""}</ul>`;
+}
+function ficha(f, s, p){
+  const y = st.ani, cob = s.cob ? [s.cob["*"], s.cob[p.per]].filter(Boolean).join(" ") : f.cobertura;
   $("ficha").innerHTML = `<div>
     <h3>${esc(f.sigla)} · ${esc(f.nombre)}</h3>
     <p style="margin:8px 0 0">${esc(f.que)}</p>
     <dl>
-      <dt>Serie elegida</dt><dd><b>${esc(s.nombre)}</b> (${esc(s.tipo.toLowerCase())}), ${yt[0]}${yt.length > 1 ? "–" + yt[yt.length - 1] : ""} en total; en el portal: “${esc(s.portal || s.nombre)}”</dd>
-      <dt>Periodicidad</dt><dd>${esc(f.periodicidad)} En esta serie: ${per.map(esc).join(", ").toLowerCase()}.</dd>
-      <dt>Unidades</dt><dd>${esc(f.unidades)}</dd>
-      <dt>Cobertura</dt><dd>${esc(f.cobertura)}</dd>
+      <dt>Selección</dt><dd><b>${esc(s.nombre)}</b> › ${esc(y)} › ${esc(p.p)}${p.cod ? ` <span class="muted">(código ${esc(p.cod)})</span>` : ""}<br><span class="muted">En el portal: “${esc(s.portal || s.nombre)}”</span></dd>
+      <dt>Periodicidad</dt><dd>${esc(periodoTxt(s, y, p))}</dd>
+      <dt>Unidades</dt><dd>${unidadesTxt(p)}</dd>
+      <dt>Cobertura</dt><dd>${esc(cob)}${p.mu ? `<br><span class="muted">Muestra de este periodo: ${fmt(p.mu[0])} ${esc(p.mu[1])} (módulo «${esc(p.mu[2])}»).</span>` : ""}</dd>
     </dl>
-    <div class="ojo"><b>Ojo:</b> ${esc(f.ojo)}</div>
   </div>
   <div class="casos"><h4>Aplicaciones</h4>${(f.usos || []).map(c => `<p><b>${esc(c[0])}</b><span>${esc(c[1])}</span></p>`).join("")}</div>`;
 }
@@ -359,10 +393,10 @@ function detalle(f, s, p){
   const conVars = s.ref ? (s.ref[0] === st.ani && s.ref[1] === p.p ? "Pulsa un módulo para ver sus variables." : `Pulsa un módulo para ver sus variables (diccionario de ${esc(s.ref[0])}, ${esc(s.ref[1])}; la estructura suele repetirse entre años).`) : "Para esta serie no hay diccionario precargado: usa los documentos del periodo.";
   const rows = p.mods.map((m, i) => {
     const links = [["C", "CSV"], ["S", "SPSS"], ["T", "STATA"]].filter(t => (m[2] || "").includes(t[0])).map(t => `<a href="${DL}${t[1]}/${encodeURIComponent(m[0])}.zip">${t[1]}</a>`).join("");
-    return `<tr class="m${st.mod === m[0] ? " on" : ""}" data-i="${i}"><td data-l="Código">${esc(m[0].replace(/^\d+-/, ""))}</td><td data-l="Módulo">${esc(m[1])}</td><td data-l="Unidad">${esc(m[5] || "—")}</td><td class="n" data-l="Registros">${fmt(m[3])}</td><td class="n" data-l="Variables">${fmt(m[4])}</td><td data-l="Descarga">${links}</td></tr>`; }).join("");
+    return `<tr class="m${st.mod === m[0] ? " on" : ""}" data-i="${i}"><td data-l="Código">${esc(m[0].replace(/^\d+-/, ""))}</td><td data-l="Módulo">${esc(m[1])}</td><td data-l="Unidad">${m[5] ? esc(m[5]) + (m[6] === "i" ? `<span class="inf" title="Deducida de los identificadores del módulo; confírmala en el diccionario">inferida</span>` : "") : `<span class="muted">Por confirmar</span>`}</td><td class="n" data-l="Registros">${fmt(m[3])}</td><td class="n" data-l="Variables">${fmt(m[4])}</td><td data-l="Descarga">${links}</td></tr>`; }).join("");
   $("detalle").innerHTML = `<div class="pdh"><h3 style="font-size:20px">${esc(s.nombre)} · ${esc(st.ani)} · ${esc(p.p)}</h3><span class="muted">${esc(p.per)}${p.cod ? " · código de encuesta " + esc(p.cod) : ""}</span></div>
     ${docs ? `<div class="docs">${docs}</div>` : `<p class="muted">Sin documentos listados para este periodo en el catálogo.</p>`}
-    ${p.mods.length ? `<p class="muted">${conVars}</p><div class="scroll"><table class="stack"><thead><tr><th>Código</th><th>Módulo</th><th>Unidad (inferida)</th><th style="text-align:right">Registros</th><th style="text-align:right">Variables</th><th>Descarga</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    ${p.mods.length ? `<p class="muted">${conVars}</p><div class="scroll"><table class="stack"><thead><tr><th>Código</th><th>Módulo</th><th>Unidad</th><th style="text-align:right">Registros</th><th style="text-align:right">Variables</th><th>Descarga</th></tr></thead><tbody>${rows}</tbody></table></div>`
       : `<p>Este periodo se publicó después del catálogo base: tiene ${esc(p.nmods || "?")} módulo(s) y se descarga en el portal con el código ${esc(p.cod)}.${prevBtn(s, p)}</p>`}
     <div id="vars"></div>`;
   if (st.mod) verVars(s, st.mod);

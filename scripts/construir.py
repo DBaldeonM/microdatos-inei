@@ -6,7 +6,9 @@ Orden de lectura del catálogo:
 Entradas
     datos/catalogo_portal.json      catálogo del portal del INEI (formato de inei-microdatos)
     índice de variables             el que trae inei-microdatos + datos/indice_variables.json.gz (si existe)
-    scripts/familias.json           familias, series, fichas y usos posibles (se edita a mano)
+    scripts/familias.json           familias, series, fichas y aplicaciones (se edita a mano)
+    scripts/unidades.json           unidad estadística revisada por serie y módulo (se edita a mano)
+    scripts/cobertura.json          cobertura y nivel de inferencia por serie y periodicidad (se edita a mano)
 Salidas (en la raíz del repositorio)
     catalogo.json, vars/<serie>.json
 
@@ -19,11 +21,20 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos"
 fix = lambda s: re.sub(r"\s+", " ", (s or "").replace("\x96", "–")).strip()
+llano = lambda s: "".join(c for c in unicodedata.normalize("NFD", fix(s).lower()) if unicodedata.category(c) != "Mn")
+
+
+def reglas_unidad():
+    """Unidades revisadas a mano (scripts/unidades.json): la primera regla que coincide gana."""
+    R = json.load(open(RAIZ / "scripts" / "unidades.json", encoding="utf-8"))["reglas"]
+    R = [(re.compile(r["s"]), re.compile(r["m"]), r["u"]) for r in R]
+    return lambda sid, nombre: next((u for rs, rm, u in R if rs.search(sid) and rm.search(llano(nombre))), None)
 
 
 def cargar_indice():
@@ -68,7 +79,10 @@ def unidad(names, n, nhog, nombre=""):
     if "qsnumero" in s: return "Persona de 15 años a más (cuestionario de salud)"
     per = s & {"codperso", "p201", "codper", "nro_persona", "c201", "orden", "p201a", "pers_nro"}
     if re.search(r"agr[ií]col|pecuari|forestal|subproducto", nombre, re.I): return "Productor × producto o actividad"
-    if per: return "Persona" if not (nhog and n > 4.5 * nhog) else "Persona × ítem"
+    if per:
+        if nhog and n > 4.5 * nhog: return "Persona × ítem"
+        if nhog and n <= 1.05 * nhog: return "Persona informante (una por hogar)"
+        return "Persona"
     if s & {"hogar", "hhid", "num_hog"}:
         return "Hogar" if not nhog or n <= 1.15 * nhog else "Hogar × ítem (varias filas por hogar)"
     return None
@@ -99,6 +113,7 @@ def main():
             sin_clasificar.append(fix(e["label"]))
         return sid
 
+    regla = reglas_unidad()
     lab2sid = {}
     for e in cat["catalog"]:
         sid = serie_de(e); se = series[sid]; lab2sid[(e["category"], fix(e["label"]))] = sid
@@ -107,31 +122,41 @@ def main():
             for pl, d in pers.items():
                 plf = fix(pl)
                 info = [vidx.get((e["category"], fix(e["label"]), y, plf, m["spss_code"] or m["stata_code"] or m["csv_code"] or "")) for m in d["modules"]]
-                nh = None
-                for vi in info:
-                    if vi and re.search(r"Sumaria|Vivienda y del Hogar|Caracteristicas del Hogar|CAPÍTULO 100", vi["module_name"]) and str(vi.get("n_rows", "")).isdigit():
-                        nh = nh or int(vi["n_rows"])
+                nh = None   # nº de hogares: la Sumaria manda; si no hay, el módulo de vivienda y hogar
+                for pat in (r"Sumaria", r"Vivienda y del Hogar|Caracteristicas del Hogar|CAPÍTULO 100"):
+                    for vi in info:
+                        if not nh and vi and re.search(pat, vi["module_name"]) and str(vi.get("n_rows", "")).isdigit():
+                            nh = int(vi["n_rows"])
                 mods = []
                 for m, vi in zip(d["modules"], info):
                     code = m["csv_code"] or m["spss_code"] or m["stata_code"] or ""
                     fmts = "".join(f for f, k in (("C", "csv_code"), ("S", "spss_code"), ("T", "stata_code")) if m.get(k))
                     n = int(vi["n_rows"]) if vi and str(vi.get("n_rows", "")).isdigit() else None
                     names = [a["name"].lower() for a in vi["variables"]] if vi else []
-                    mods.append([code, fix(m["module_name"]), fmts, n, len(names) or None, unidad(names, n or 0, nh, m["module_name"]) if vi else None])
+                    ur = regla(sid, m["module_name"])
+                    ui = unidad(names, n or 0, nh, m["module_name"]) if vi else None
+                    mods.append([code, fix(m["module_name"]), fmts, n, len(names) or None, ur or ui, "r" if ur else ("i" if ui else None)])
                 docs = [[fix(x["doc_name"]), x["zip_path"]] for x in (d.get("docs") or []) if x.get("zip_path")]
                 cod = d["modules"][0]["survey_code"] if d["modules"] else None
                 se["anios"].setdefault(y, []).append({"p": plf, "per": periodicidad(plf), "cod": cod, "mods": mods, "docs": docs})
 
-    # módulos sin diccionario: unidad y nº de variables del mismo módulo en el periodo anterior más cercano
+    # módulos sin diccionario: nº de variables (y unidad, si falta) del mismo módulo en el periodo más cercano,
+    # primero hacia atrás y luego hacia adelante; la unidad tomada así queda como inferida
     for se in series.values():
-        for y in sorted(se["anios"]):
+        anios = sorted(se["anios"])
+        for y in anios:
             for p in se["anios"][y]:
                 for m in p["mods"]:
-                    if m[4]: continue
-                    num = m[0].split("-", 1)[-1]
-                    for yy in sorted((a for a in se["anios"] if a <= y), reverse=True):
-                        prev = next((mm for pp in se["anios"][yy] for mm in pp["mods"] if mm is not m and mm[4] and mm[0].split("-", 1)[-1] == num), None)
-                        if prev: m[4], m[5] = prev[4], prev[5]; break
+                    if m[4] and m[5]: continue
+                    num, nom = m[0].split("-", 1)[-1], llano(m[1])
+                    orden = [a for a in reversed(anios) if a <= y] + [a for a in anios if a > y]
+                    for yy in orden:
+                        par = next((mm for pp in se["anios"][yy] for mm in pp["mods"] if mm is not m and (mm[4] or mm[5])
+                                    and (mm[0].split("-", 1)[-1] == num or llano(mm[1]) == nom)), None)
+                        if par:
+                            if not m[4]: m[4] = par[4]
+                            if not m[5] and par[5]: m[5], m[6] = par[5], ("r" if par[6] == "r" and llano(par[1]) == nom else "i")
+                            if m[4] and m[5]: break
 
     # diccionario de un año de referencia por serie: el más reciente con variables (periodo anual si existe)
     (RAIZ / "vars").mkdir(exist_ok=True)
@@ -150,6 +175,25 @@ def main():
                 out["mods"][m] = {"nombre": fix(x["module_name"]), "n": x.get("n_rows"), "v": [[a["name"], fix(a.get("label") or "")] for a in x["variables"]]}
         json.dump(out, open(RAIZ / "vars" / f"{sid}.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         series[sid]["ref"] = [y, p]
+
+    # cobertura por serie y tamaño de muestra del periodo (cuando hay diccionario de ese periodo)
+    COB = json.load(open(RAIZ / "scripts" / "cobertura.json", encoding="utf-8"))["series"]
+    for sid, se in series.items():
+        c = COB.get(sid)
+        if not c: continue
+        se["cob"] = {k: v for k, v in c.items() if k != "muestra"}
+        if "muestra" in c:
+            pat, que = re.compile(c["muestra"][0]), c["muestra"][1]
+            for ps in se["anios"].values():
+                for p in ps:
+                    m = next((m for m in p["mods"] if pat.search(llano(m[1])) and m[3]), None)
+                    if m: p["mu"] = [m[3], que, m[1]]
+            # descarta tamaños anómalos (diccionarios incompletos): menos de un quinto de la mediana de la serie
+            ns = sorted(p["mu"][0] for ps in se["anios"].values() for p in ps if "mu" in p)
+            for ps in se["anios"].values():
+                for p in ps:
+                    if "mu" in p and p["mu"][0] < ns[len(ns) // 2] / 5: del p["mu"]
+    sin_cob = [s for s in series if s not in COB]
 
     fams = []
     familias = F["familias"] + ([{"id": "otras", "ambito": "hog", "sigla": "Otras", "nombre": "Encuestas nuevas sin clasificar",
@@ -171,6 +215,9 @@ def main():
     print(f"catalogo.json: {len(fams)} familias, {sum(len(f['series']) for f in fams)} series, {n_per} periodos "
           f"({os.path.getsize(RAIZ / 'catalogo.json') // 1024} KB); diccionarios: {len(porserie)} series")
     if vacias: print("Series de familias.json sin datos en el portal:", ", ".join(s["id"] for s in vacias))
+    tot = [m for f in fams for s in f["series"] for ps in s["anios"].values() for p in ps for m in p["mods"]]
+    print(f"Unidad: {sum(m[6] == 'r' for m in tot)} revisada, {sum(m[6] == 'i' for m in tot)} inferida, "
+          f"{sum(not m[5] for m in tot)} por confirmar (de {len(tot)} módulos). Sin texto de cobertura propio: {len(sin_cob)} series.")
     if sin_clasificar:
         print("\nATENCIÓN: encuestas nuevas sin familia (quedan en «Otras»). Agrégalas a scripts/familias.json:")
         for x in sin_clasificar: print("  -", x)

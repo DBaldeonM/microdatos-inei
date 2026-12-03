@@ -1,0 +1,575 @@
+{
+ "_nota": "Unidad estadística revisada a mano. Cada regla: s = expresión sobre el id de la serie, m = expresión sobre el nombre del módulo (en minúsculas y sin tildes), u = unidad. Gana la primera regla que coincide. Fuentes: fichas técnicas y cuestionarios del INEI, y los identificadores y número de filas de los diccionarios.",
+ "reglas": [
+  {
+   "s": "^(enaho|venez24)",
+   "m": "^caracteristicas de la vivienda y del hogar$|^caracteristicas de la vivienda$",
+   "u": "Hogar (todos los visitados; filtra por resultado de la entrevista)"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "^programas sociales",
+   "u": "Hogar"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "miembros del hogar",
+   "u": "Persona (todos los miembros del hogar)"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "^educacion",
+   "u": "Persona de 3 años a más"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "^salud",
+   "u": "Persona (todos los miembros del hogar)"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "^empleo e ingreso",
+   "u": "Persona de 14 años a más"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "^sumaria",
+   "u": "Hogar entrevistado"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "gastos en alimentos",
+   "u": "Hogar × producto alimenticio"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "equipamiento del hogar",
+   "u": "Hogar × bien durable"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "instituciones benefic|mantenimiento de la vivienda|transportes y comunicaciones|servicios a la vivienda|esparcimiento|vestido y calzado|gastos de transferencias|muebles y enseres|otros bienes y servicios|cuidados personales|otros gastos en salud|gastos del hogar",
+   "u": "Hogar × ítem de gasto"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "produccion agricola|subproductos agricolas|produccion forestal|produccion pecuaria|subproductos pecuarios",
+   "u": "Hogar productor × producto"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "gastos en actividades",
+   "u": "Hogar productor × insumo o gasto"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "actividad agropecuaria|credito agropecuario",
+   "u": "Hogar productor agropecuario"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "trabajador independiente|trabajor independiente",
+   "u": "Trabajador independiente × negocio (ocupación principal o secundaria)"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "gobernabilidad",
+   "u": "Persona de 18 años a más (una por hogar)"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "participacion ciudadana|olla comun|^programas sociales$|programas sociales \\(miembros del hogar\\)",
+   "u": "Hogar"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "solo para el jefe|para el jefe de hogar|jefe del hogar sobre|percepcion del hogar",
+   "u": "Hogar (responde el jefe o cónyuge)"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "mayores de 14 anos",
+   "u": "Persona de 14 años a más"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "para jefe de hogar",
+   "u": "Hogar (responde el jefe del hogar)"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "para todas las personas",
+   "u": "Persona (todos los miembros del hogar)"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "mascotas",
+   "u": "Hogar × tipo de mascota"
+  },
+  {
+   "s": "^(enaho|venez24)",
+   "m": "modulo comunal",
+   "u": "Centro poblado (informantes calificados)"
+  },
+  {
+   "s": "^venez24$",
+   "m": "situacion migratoria",
+   "u": "Persona (miembro del hogar)"
+  },
+  {
+   "s": "^endes$",
+   "m": "caracteristicas del hogar",
+   "u": "Hogar; los miembros del hogar vienen en archivos aparte del mismo módulo"
+  },
+  {
+   "s": "^endes$",
+   "m": "caracteristicas de la vivienda",
+   "u": "Hogar"
+  },
+  {
+   "s": "^endes$",
+   "m": "datos basicos de mef|nupcialidad|sida|disciplina infantil",
+   "u": "Mujer en edad fértil (15 a 49 años; en ediciones recientes, desde los 12)"
+  },
+  {
+   "s": "^endes$",
+   "m": "historia de nacimiento",
+   "u": "Mujer en edad fértil; la historia de nacimientos (un registro por hijo) viene en otro archivo"
+  },
+  {
+   "s": "^endes$",
+   "m": "embarazo, parto|inmunizacion y salud",
+   "u": "Nacimiento de los últimos 5 años (hijo de la entrevistada); algunos archivos del módulo son por mujer"
+  },
+  {
+   "s": "^endes$",
+   "m": "mortalidad materna",
+   "u": "Hermana de la entrevistada (mortalidad materna); la violencia familiar, por mujer, en otro archivo"
+  },
+  {
+   "s": "^endes$",
+   "m": "peso y talla",
+   "u": "Niña o niño menor de 5 años; las mediciones de mujeres, en otro archivo"
+  },
+  {
+   "s": "^endes$",
+   "m": "encuesta de salud",
+   "u": "Persona de 15 años a más (una por hogar)"
+  },
+  {
+   "s": "^endes$",
+   "m": "programas sociales",
+   "u": "Hogar"
+  },
+  {
+   "s": "^(epe_lima|epen_lima|epen_ciu|epen_dep)$",
+   "m": ".",
+   "u": "Persona (miembros del hogar; preguntas de empleo a 14 años a más)"
+  },
+  {
+   "s": "^enapres$",
+   "m": "vivienda y (del )?hogar",
+   "u": "Hogar"
+  },
+  {
+   "s": "^enapres$",
+   "m": "residentes habituales",
+   "u": "Persona (residente habitual del hogar)"
+  },
+  {
+   "s": "^enapres$",
+   "m": "salud|discapacidad",
+   "u": "Persona (residente habitual del hogar)"
+  },
+  {
+   "s": "^enapres$",
+   "m": "seguridad ciudadana",
+   "u": "Persona de 14 o 15 años a más del área urbana, según la edición"
+  },
+  {
+   "s": "^enapres$",
+   "m": "^empleo|empleo urbano",
+   "u": "Persona de 14 años a más"
+  },
+  {
+   "s": "^enapres$",
+   "m": "superficie sembrada|cultivos|produccion y destino|sub ?productos agricolas",
+   "u": "Productor agropecuario × cultivo"
+  },
+  {
+   "s": "^enapres$",
+   "m": "pecuari",
+   "u": "Productor agropecuario × especie o producto"
+  },
+  {
+   "s": "^enapres$",
+   "m": "explotacion agropecuaria|buenas practicas|tecnologia|extension agraria|financiamiento|inocuidad|costos de produccion",
+   "u": "Productor agropecuario"
+  },
+  {
+   "s": "^enares$",
+   "m": "^crs0[12].*(capitulo 100|caratula|cap100)",
+   "u": "Hogar de la persona entrevistada (vivienda y hogar)"
+  },
+  {
+   "s": "^enares$",
+   "m": "^crs01",
+   "u": "Mujer de 18 años a más"
+  },
+  {
+   "s": "^enares$",
+   "m": "^crs02",
+   "u": "Persona de 18 años a más (varones y mujeres)"
+  },
+  {
+   "s": "^enares$",
+   "m": "^crs03",
+   "u": "Niña o niño de 9 a 11 años (en la escuela)"
+  },
+  {
+   "s": "^enares$",
+   "m": "^crs04",
+   "u": "Adolescente de 12 a 17 años (en el colegio)"
+  },
+  {
+   "s": "^(enut|enpove|enedis|eti|lectura|enco|rural14)$",
+   "m": "vivienda y del hogar|caracteristicas de la vivienda$|entorno de la vivienda",
+   "u": "Hogar"
+  },
+  {
+   "s": "^(enut|enpove|enedis|eti|lectura|enco|rural14)$",
+   "m": "miembros del hogar|residentes|poblacion total",
+   "u": "Persona (miembro del hogar)"
+  },
+  {
+   "s": "^enpove$",
+   "m": "migracion|salud|educacion|empleo|discriminacion|genero|base integrada",
+   "u": "Persona (residente del hogar)"
+  },
+  {
+   "s": "^enut$",
+   "m": "ayudas recibidas",
+   "u": "Hogar"
+  },
+  {
+   "s": "^enut$",
+   "m": "^empleo e ingreso",
+   "u": "Persona de 14 años a más"
+  },
+  {
+   "s": "^enut$",
+   "m": "tareas|uso del tiempo",
+   "u": "Persona (miembro del hogar)"
+  },
+  {
+   "s": "^victim$",
+   "m": "300 - hogar",
+   "u": "Hogar"
+  },
+  {
+   "s": "^victim$",
+   "m": "300 - persona",
+   "u": "Persona"
+  },
+  {
+   "s": "^eti$",
+   "m": "5 a 17 anos",
+   "u": "Niña, niño o adolescente de 5 a 17 años"
+  },
+  {
+   "s": "^enedis$",
+   "m": "personas con discapacidad|limitaciones|educacion|salud|empleo|accesibilidad|integracion",
+   "u": "Persona con discapacidad"
+  },
+  {
+   "s": "^lectura$",
+   "m": "18 a",
+   "u": "Persona de 18 años a más"
+  },
+  {
+   "s": "^lectura$",
+   "m": "0 a 17",
+   "u": "Persona de 0 a 17 años"
+  },
+  {
+   "s": "^rural14$",
+   "m": "^sumaria$|gastos del hogar|participacion ciudadana|programas sociales$",
+   "u": "Hogar"
+  },
+  {
+   "s": "^rural14$",
+   "m": "^educacion$|^salud$|empleo e ingreso|celular por persona",
+   "u": "Persona (miembro del hogar)"
+  },
+  {
+   "s": "^rural14$",
+   "m": "cultivos|subproductos|produccion pecuaria|gastos en actividades|parcela",
+   "u": "Productor agropecuario × producto o parcela"
+  },
+  {
+   "s": "^rural14$",
+   "m": "productor agropecuario|campana agricola",
+   "u": "Productor agropecuario"
+  },
+  {
+   "s": "^enapref(20|09)$",
+   "m": "vivienda",
+   "u": "Hogar"
+  },
+  {
+   "s": "^enapref(20|09)$",
+   "m": "miembros del hogar",
+   "u": "Persona (miembro del hogar)"
+  },
+  {
+   "s": "^enapref(20|09)$",
+   "m": "empleo e ingreso",
+   "u": "Persona de 14 años a más"
+  },
+  {
+   "s": "^enapref(20|09)$",
+   "m": "sumaria",
+   "u": "Hogar"
+  },
+  {
+   "s": "^enapref(20|09)$",
+   "m": "gastos? personales|cap 50[12]",
+   "u": "Persona × ítem de gasto"
+  },
+  {
+   "s": "^enapref(20|09)$",
+   "m": "gasto|equipamiento|ensenanza|cuidado",
+   "u": "Hogar × ítem de gasto"
+  },
+  {
+   "s": "^enapref(20|09)$",
+   "m": "agropecuari|parcela|agricola|forestal|pecuari",
+   "u": "Hogar productor × producto o parcela"
+  },
+  {
+   "s": "^enaprom$",
+   "m": "hogar$",
+   "u": "Hogar"
+  },
+  {
+   "s": "^enaprom$",
+   "m": "perceptor",
+   "u": "Persona perceptora de ingresos"
+  },
+  {
+   "s": "^enaprom$",
+   "m": "producto",
+   "u": "Hogar × producto"
+  },
+  {
+   "s": "^eea$",
+   "m": "tics|seguridad para",
+   "u": "Empresa"
+  },
+  {
+   "s": "^eea$",
+   "m": ".",
+   "u": "Empresa (formulario de su actividad económica)"
+  },
+  {
+   "s": "^(habil|ene|emype|innov|vicemp|covid)$",
+   "m": ".",
+   "u": "Empresa"
+  },
+  {
+   "s": "^cenec$",
+   "m": ".",
+   "u": "Establecimiento o empresa censada"
+  },
+  {
+   "s": "^ena$",
+   "m": "caracteristicas de la unidad agropecuaria|carateristicas de la unidad agropecuaria|inocuidad|extension agraria|asociatividad|servicios financieros|costos de produccion de la actividad|maquinaria",
+   "u": "Productor agropecuario (unidad agropecuaria)"
+  },
+  {
+   "s": "^ena$",
+   "m": "productor/?a? agropecuario/?a? y su familia",
+   "u": "Persona (miembro del hogar del productor)"
+  },
+  {
+   "s": "^ena$",
+   "m": "superficie|cultivos|perdida total|derivados agricolas|subproductos agricolas|buenas practicas agricolas|intencion de siembra|pastos|usos de la tierra",
+   "u": "Productor agropecuario × cultivo o parcela"
+  },
+  {
+   "s": "^ena$",
+   "m": "pecuari|ganado",
+   "u": "Productor agropecuario × especie o producto"
+  },
+  {
+   "s": "^cenagro$",
+   "m": "^rec01 |^rec04 |^rec04b|^rec05a",
+   "u": "Productor agropecuario (unidad agropecuaria)"
+  },
+  {
+   "s": "^cenagro$",
+   "m": "^rec02",
+   "u": "Productor agropecuario × parcela o cultivo"
+  },
+  {
+   "s": "^cenagro$",
+   "m": "^rec05 ",
+   "u": "Persona del hogar del productor (varias filas por productor)"
+  },
+  {
+   "s": "^cenagro$",
+   "m": "^rec01a|^rec03|^rec04a",
+   "u": "Productor agropecuario × ítem (varias filas por productor)"
+  },
+  {
+   "s": "^enedu$",
+   "m": "director",
+   "u": "Director o directora (uno por nivel e institución)"
+  },
+  {
+   "s": "^enedu$",
+   "m": "docente",
+   "u": "Docente del grado o nivel evaluado"
+  },
+  {
+   "s": "^enedu$",
+   "m": "ambiente",
+   "u": "Local escolar × ambiente pedagógico"
+  },
+  {
+   "s": "^enedu$",
+   "m": "sshh|higienicos",
+   "u": "Local escolar × servicio higiénico"
+  },
+  {
+   "s": "^enedu$",
+   "m": "dispositivos",
+   "u": "Institución educativa × dispositivo tecnológico"
+  },
+  {
+   "s": "^enedu$",
+   "m": "institucion educativa|caratula",
+   "u": "Institución educativa"
+  },
+  {
+   "s": "^enedu$",
+   "m": "local",
+   "u": "Local escolar"
+  },
+  {
+   "s": "^cie$",
+   "m": ".",
+   "u": "Local escolar"
+  },
+  {
+   "s": "^univ$",
+   "m": "pre ?- ?grado",
+   "u": "Estudiante universitario de pregrado"
+  },
+  {
+   "s": "^univ$",
+   "m": "post ?- ?grado",
+   "u": "Estudiante universitario de posgrado"
+  },
+  {
+   "s": "^univ$",
+   "m": "docente",
+   "u": "Docente universitario"
+  },
+  {
+   "s": "^univ$",
+   "m": "administrativo",
+   "u": "Personal administrativo y de servicios"
+  },
+  {
+   "s": "^univ$",
+   "m": "campus|sede",
+   "u": "Campus o sede universitaria"
+  },
+  {
+   "s": "^egres$",
+   "m": "^egresados",
+   "u": "Egresado universitario"
+  },
+  {
+   "s": "^egres$",
+   "m": "^universidades",
+   "u": "Universidad"
+  },
+  {
+   "s": "^(obst|cred)$",
+   "m": "recursos humanos|rr_hh",
+   "u": "Profesional de salud del establecimiento"
+  },
+  {
+   "s": "^(obst|cred)$",
+   "m": "parto_complicado|neonato_complicado|historias clinicas",
+   "u": "Caso atendido (historia clínica)"
+  },
+  {
+   "s": "^(obst|cred)$",
+   "m": "detalle",
+   "u": "Establecimiento de salud × ítem verificado"
+  },
+  {
+   "s": "^(obst|cred)$",
+   "m": ".",
+   "u": "Establecimiento de salud"
+  },
+  {
+   "s": "^vitales$",
+   "m": ".",
+   "u": "Nacimiento registrado"
+  },
+  {
+   "s": "^tbc$",
+   "m": "alumnos",
+   "u": "Estudiante"
+  },
+  {
+   "s": "^renamu$",
+   "m": ".",
+   "u": "Municipalidad provincial o distrital"
+  },
+  {
+   "s": "^renamu_cp$",
+   "m": ".",
+   "u": "Municipalidad de centro poblado"
+  },
+  {
+   "s": "^comis$",
+   "m": "detalle|habitacion|equipo",
+   "u": "Comisaría × ítem (ambiente o equipo)"
+  },
+  {
+   "s": "^comis$",
+   "m": ".",
+   "u": "Comisaría"
+  },
+  {
+   "s": "^penit$",
+   "m": ".",
+   "u": "Persona privada de libertad"
+  },
+  {
+   "s": "^denun$",
+   "m": "victima",
+   "u": "Víctima registrada"
+  },
+  {
+   "s": "^denun$",
+   "m": "faltas",
+   "u": "Dependencia policial"
+  },
+  {
+   "s": "^denun$",
+   "m": "capitulo 200|cap.tulo_200",
+   "u": "Denuncia de delito"
+  },
+  {
+   "s": "^cenama$",
+   "m": ".",
+   "u": "Mercado de abastos"
+  }
+ ]
+}

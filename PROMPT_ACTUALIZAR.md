@@ -18,6 +18,10 @@ Actualiza el catálogo de microdatos del INEI de este repositorio (carpeta conec
    Avísame que descarga los módulos uno a uno y puede tardar horas.
 5. Revisa que las fichas de scripts/familias.json sigan siendo ciertas (periodicidad, años, coberturas) y
    propón cambios solo donde los datos nuevos los contradigan.
+   construir.py imprime cuántos módulos tienen unidad revisada, inferida o por confirmar: para los módulos
+   nuevos sin unidad revisada, propón reglas en scripts/unidades.json (unidad y población, contrastadas con el
+   cuestionario o el diccionario). Si una encuesta cambió de diseño, actualiza su texto en scripts/cobertura.json
+   citando la ficha técnica del año. Espera mi visto bueno antes de cambiar esos archivos.
 6. Abre la página con python -m http.server y comprueba que cargue sin errores: mapa, «Desde el año»,
    «Desplegar todas las familias», explorador y buscador de variables.
 7. No borres datos/catalogo_portal_anterior.json hasta que yo revise. Al final dime qué archivos cambiaron

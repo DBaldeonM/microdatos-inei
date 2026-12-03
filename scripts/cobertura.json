@@ -1,0 +1,114 @@
+{
+ "_nota": "Cobertura por serie. «*» vale para toda la serie; las claves de periodicidad (Anual, Trimestral, Trimestre móvil, Panel, Por ámbito geográfico) agregan el nivel para el que valen los resultados con esa base. «muestra» = [expresión sobre el nombre del módulo, qué cuenta]: la página muestra su número de registros cuando hay diccionario de ese periodo. Fuentes: fichas técnicas del INEI (año indicado).",
+ "series": {
+  "enaho_act": {
+   "*": "Nacional, urbana y rural: 24 departamentos y el Callao, en viviendas particulares (excluye viviendas colectivas).",
+   "Anual": "La base anual es válida para el total nacional, urbano y rural, costa, sierra y selva (urbana y rural), cada departamento y Lima Metropolitana con el Callao (ficha técnica 2024).",
+   "Trimestral": "Con un trimestre los resultados solo son válidos para el total nacional, urbano y rural; para departamentos usa la base anual (ficha técnica 2024).",
+   "Trimestre móvil": "Sirve para seguir indicadores del total nacional, urbano y rural; para departamentos usa la base anual.",
+   "muestra": [
+    "^sumaria",
+    "hogares entrevistados"
+   ]
+  },
+  "enaho_ant": {
+   "*": "Nacional, urbana y rural, con la metodología 1997–2003: marco muestral y cuestionario distintos de la ENAHO actual, por lo que sus cifras no se comparan directamente con las de 2004 en adelante."
+  },
+  "enaho_panel1": {
+   "*": "Submuestra panel de la ENAHO con la metodología anterior: los mismos hogares entrevistados en varios años, a nivel nacional."
+  },
+  "enaho_panel2": {
+   "*": "Submuestra panel de la ENAHO: los mismos hogares en ventanas de cinco años. Válida para el total nacional, urbano y rural, y costa, sierra y selva (ficha técnica 2024)."
+  },
+  "enaho_cenan": {
+   "*": "Submuestra de hogares de la ENAHO en la que el CENAN tomó medidas antropométricas."
+  },
+  "endes": {
+   "*": "Nacional, urbana y rural: 24 departamentos y el Callao, con Lima Metropolitana (43 distritos) separada del resto del departamento de Lima. La base anual es válida para el total nacional, urbano y rural, costa, sierra y selva, y cada departamento; algunos indicadores se publican por semestre (ficha técnica 2022).",
+   "muestra": [
+    "^datos basicos de mef",
+    "mujeres entrevistadas"
+   ]
+  },
+  "epe_lima": {
+   "*": "Lima Metropolitana y el Callao: personas de 14 años a más en viviendas particulares. Cada base es válida para Lima Metropolitana y el Callao en conjunto (fichas técnicas 2018 y 2020)."
+  },
+  "epen_lima": {
+   "*": "Lima Metropolitana y el Callao: personas de 14 años a más en viviendas particulares. Desde 2023 es el único ámbito de la EPEN con trimestre móvil (ficha técnica 2023)."
+  },
+  "epen_ciu": {
+   "*": "Ciudades principales del país (27 desde 2023): personas de 14 años a más en viviendas particulares.",
+   "Trimestral": "Un trimestre calendario es válido para el total nacional, urbano y rural, y para cada ciudad (ficha técnica 2023).",
+   "Anual": "La base anual es válida para el total nacional, urbano y rural, cada departamento y cada ciudad (ficha técnica 2023)."
+  },
+  "epen_dep": {
+   "*": "24 departamentos y el Callao: personas de 14 años a más en viviendas particulares. La base anual es válida para cada departamento (ficha técnica 2023)."
+  },
+  "enapres": {
+   "*": "Nacional, urbana y rural: 24 departamentos y el Callao. La base anual es válida para el total nacional, urbano y rural, la región natural, cada departamento, y Lima Metropolitana, Lima Provincias y el Callao; el módulo de seguridad ciudadana se aplica en el área urbana (ficha técnica 2016).",
+   "muestra": [
+    "vivienda y (del )?hogar",
+    "hogares"
+   ]
+  },
+  "enares": {
+   "*": "Cuatro encuestas independientes con resultados nacionales: dos en viviendas (mujeres de 18 años a más; varones y mujeres de 18 años a más) y dos en instituciones educativas (niñas y niños de 9 a 11 años; adolescentes de 12 a 17) (fichas técnicas 2015 y 2019)."
+  },
+  "ena": {
+   "*": "24 departamentos y el Callao. Productores agropecuarios (personas naturales): resultados nacionales y por departamento; empresas agropecuarias: solo nacionales. No incluye comunidades campesinas ni nativas (ficha técnica 2024).",
+   "muestra": [
+    "^carateristicas de la unidad agropecuaria en los|^caracteristicas de la unidad agropecuaria$|^carateristicas de la unidad agropecuaria$",
+    "productores"
+   ]
+  },
+  "eea": {
+   "*": "Empresas del Directorio Central de Empresas con ventas anuales mayores a 150 UIT, en los 24 departamentos y el Callao; excluye agro, minería, finanzas y sector público. Resultados válidos a nivel nacional y por división de la CIIU Rev. 4 (ficha técnica 2019). La encuesta de cada año informa sobre el ejercicio económico del año anterior (la EEA 2019 recoge 2018).",
+   "muestra": [
+    "^capitulo 01",
+    "empresas"
+   ]
+  },
+  "renamu": {
+   "*": "Censal: todas las municipalidades provinciales y distritales del país; no tiene error de muestreo.",
+   "muestra": [
+    "municipalidad|renamu",
+    "municipalidades"
+   ]
+  },
+  "renamu_cp": {
+   "*": "Censal: todas las municipalidades de centros poblados del país."
+  },
+  "enedu": {
+   "*": "Instituciones educativas de inicial, primaria y secundaria de las 26 regiones; en 2019, las públicas del programa Logros de Aprendizaje (ficha técnica 2019).",
+   "muestra": [
+    "^caratula de local escolar|^enedu_caratula|^enedu_1:",
+    "locales escolares"
+   ]
+  },
+  "cenagro": {
+   "*": "Censal: todas las unidades agropecuarias del país (IV CENAGRO 2012). Se publica una base por departamento; para el total nacional hay que unirlas.",
+   "muestra": [
+    "^rec01 ",
+    "productores"
+   ]
+  },
+  "mapapob": {
+   "*": "Estimaciones de pobreza por provincia y distrito que combinan el censo y la ENAHO; se publica una base por departamento."
+  },
+  "comis": {
+   "*": "Censal: todas las comisarías del país."
+  },
+  "penit": {
+   "*": "Censal: toda la población penitenciaria del país (2016)."
+  },
+  "cenama": {
+   "*": "Censal: todos los mercados de abastos del país (2016); se publica una base por departamento."
+  },
+  "cie": {
+   "*": "Censal: todos los locales escolares públicos del país (2013)."
+  },
+  "univ": {
+   "*": "Censal: universidades, sus estudiantes, docentes y personal (2010)."
+  }
+ }
+}

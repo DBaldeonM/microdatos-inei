@@ -29,7 +29,7 @@ La página tiene:
 - **Para qué sirve:** aplicaciones del catálogo (política pública, investigación, docencia, periodismo y sociedad civil, sector privado, gestión de datos) y cómo leerlo.
 - **Mapa de cobertura:** cada familia por año, con el color de su periodicidad. Se despliegan las series de una familia o de todas a la vez.
 - **Desde el año:** oculta las bases cuya última edición es anterior al año elegido, para centrarse en lo reciente. El año se puede compartir en el enlace, por ejemplo `index.html#desde-2018`.
-- **Explorador:** familia › serie › año › periodo. Muestra la ficha de la familia (qué mide, unidades, cobertura, periodicidad, advertencias y aplicaciones de esa familia), los documentos del periodo (ficha técnica, cuestionarios, diccionarios) y la tabla de módulos.
+- **Explorador:** familia › serie › año › periodo. La ficha responde a lo elegido: qué periodo es (meses, trimestre, trimestre móvil o panel), qué unidades tienen sus módulos, la cobertura y el nivel para el que valen los resultados con esa base, y el tamaño de muestra cuando hay diccionario de ese periodo; al lado, las aplicaciones de la familia. Debajo, los documentos del periodo (ficha técnica, cuestionarios, diccionarios) y la tabla de módulos.
 - **Buscador de variables:** por nombre o descripción (por ejemplo, «hemoglobina» o «P511A»), lleva al módulo donde está la variable.
 
 ## Para qué sirve
@@ -58,6 +58,8 @@ datos/catalogo_portal.json  lectura del portal del INEI (encuestas, años, perio
 datos/indice_variables.json.gz   variables leídas con actualizar.py --variables (aparece después de usarlo)
 datos/cambios_<fecha>.md    resumen de lo nuevo en cada actualización
 scripts/familias.json       familias, series, fichas y aplicaciones (se edita a mano)
+scripts/unidades.json       unidad estadística revisada por serie y módulo (se edita a mano)
+scripts/cobertura.json      cobertura y nivel de inferencia por serie y periodicidad (se edita a mano)
 scripts/construir.py        arma catalogo.json y vars/ a partir de datos/ y familias.json
 scripts/actualizar.py       vuelve a leer el portal y reconstruye todo
 requirements.txt            dependencias de Python
@@ -91,7 +93,8 @@ Para hacerlo con Claude, usa el prompt de [`PROMPT_ACTUALIZAR.md`](PROMPT_ACTUAL
 
 ## Limitaciones
 
-- La **unidad estadística** de cada módulo se infiere de sus columnas de identificación; confírmala en el diccionario del INEI.
-- Los módulos que el INEI publica **sin diccionario** toman su unidad y su número de variables del mismo módulo en el periodo anterior más cercano.
+- La **unidad estadística** de cada módulo sale, en este orden, de: (1) `scripts/unidades.json`, revisado con las fichas técnicas, los cuestionarios y los diccionarios del INEI (incluye la población del módulo, por ejemplo «Persona de 14 años a más»); (2) las columnas de identificación y el número de filas del diccionario, y (3) el mismo módulo en el periodo más cercano. Las de (2) y (3) se marcan como **inferidas** en la página, y las que ninguna fuente resuelve quedan «Por confirmar» (unos 300 de 6 158 módulos, sobre todo de encuestas especializadas sin diccionario).
+- En módulos con varios archivos (por ejemplo, la ENDES), la unidad describe el archivo principal; la ficha lo indica cuando hay archivos con otra unidad.
+- La **cobertura** y el nivel de inferencia vienen de las fichas técnicas citadas en `scripts/cobertura.json` (año indicado); el diseño puede cambiar entre ediciones. Las series sin texto propio muestran el de su familia.
 - Los **diccionarios** son de un año de referencia por serie; la estructura suele repetirse entre años, pero puede cambiar.
-- Las **fichas** de cada familia (qué mide, unidades, cobertura y aplicaciones) son un resumen propio; ante dudas, manda la ficha técnica del INEI.
+- Las **fichas** (qué mide, periodicidad, unidades, cobertura y aplicaciones) son un resumen propio; ante dudas, manda la ficha técnica del INEI.
