@@ -351,8 +351,7 @@ function ficha(f, s){
     </dl>
     <div class="ojo"><b>Ojo:</b> ${esc(f.ojo)}</div>
   </div>
-  <div class="casos"><h4>Aplicaciones de esta familia</h4>${(f.usos || []).map(c => `<p><b>${esc(c[0])}</b><span>${esc(c[1])}</span></p>`).join("")}
-    <p class="muted" style="display:block;margin-top:10px">${serVis(f).length} de ${f.series.length} serie(s) con datos desde ${DESDE}: ${serVis(f).map(x => esc(x.nombre)).join(" · ")}</p></div>`;
+  <div class="casos"><h4>Aplicaciones</h4>${(f.usos || []).map(c => `<p><b>${esc(c[0])}</b><span>${esc(c[1])}</span></p>`).join("")}</div>`;
 }
 
 function detalle(f, s, p){
