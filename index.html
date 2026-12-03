@@ -64,7 +64,8 @@ h2{font-size:clamp(22px,2.6vw,28px)}
 .umbral .pre button{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:99px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
 .umbral .pre button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .umbral .nota{flex-basis:100%;font-size:13px;color:var(--soft);margin:0}
-.grid{display:grid;grid-template-columns:minmax(150px,240px) repeat(var(--n),minmax(13px,1fr));min-width:620px;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(150px,240px) repeat(var(--n),minmax(14px,1fr));min-width:calc(170px + var(--n) * 16px);font-size:13px}
+.grid .lab,.grid .h0{position:sticky;left:0;z-index:1;background:var(--bg)}
 .grid .h{font-size:12px;color:var(--soft);text-align:center;padding:4px 0;white-space:nowrap}
 .grid .lab{padding:3px 8px 3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;text-align:left}
 .grid .lab.fam{font-weight:600}
@@ -74,8 +75,8 @@ h2{font-size:clamp(22px,2.6vw,28px)}
 .grid .c i{display:block;height:100%;min-height:14px;border-radius:2px}
 .grid .c:hover i{outline:2px solid var(--acc)}
 .grid .sel i{outline:2px solid var(--acc)}
-.x{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
-.col{border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;max-height:420px}
+.x{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.col{border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;max-height:440px}
 .col h3{font-size:15px;padding:10px 12px 6px}
 .col h3 small{font:400 12px Inter,sans-serif;color:var(--soft);margin-left:4px}
 .lst{overflow:auto;padding:0 6px 8px}
@@ -86,12 +87,12 @@ h2{font-size:clamp(22px,2.6vw,28px)}
 .lst .g{font-size:12px;color:var(--soft);padding:8px 8px 2px}
 .yrs{display:flex;flex-wrap:wrap;gap:5px;padding:4px 8px 10px}
 .yrs button{width:auto;padding:5px 8px;border:1px solid var(--line);background:var(--bg)}
-.ficha{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;margin-top:22px}
+.ficha{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(0,1fr);gap:20px;margin-top:22px}
 .ficha h3{font-size:24px}
 .ficha dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:12px 0 0}
 .ficha dt{color:var(--soft);font-size:13px;padding-top:1px}
-.ficha dd{margin:0}
-.uds{list-style:none;margin:0;padding:0}.uds li{margin:0 0 2px}.uds b{font-weight:600}.inf{font-size:11px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-left:6px;white-space:nowrap}.ficha dd .muted{font-size:13px}
+.ficha dd{margin:0;font-size:13px;line-height:1.5}
+.uds{list-style:none;margin:0;padding:0}.uds li{margin:0 0 2px}.uds b{font-weight:600}.inf{font-size:11px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-left:6px;white-space:nowrap}.ficha dd .muted{font-size:12px}
 .casos{background:var(--panel);border-radius:10px;padding:14px 16px}
 .casos h4{margin:0 0 8px;font:600 15px Outfit,sans-serif}
 .casos p{margin:8px 0;display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:10px}
@@ -102,6 +103,11 @@ h2{font-size:clamp(22px,2.6vw,28px)}
 .docs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .docs a{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:inherit;text-decoration:none}
 .docs a:hover{border-color:var(--acc)}
+.docs a.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.dgs{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 18px;margin:0 0 12px}
+.dgs details{font-size:13px}.dgs details[open]{flex-basis:100%}
+.dgs summary{cursor:pointer;color:var(--soft);list-style-position:inside}.dgs summary:hover{color:var(--ink)}
+.dgs details .docs{margin:6px 0 2px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th{font-weight:600;text-align:left;font-size:13px;color:var(--soft);border-bottom:1px solid var(--ink);padding:6px 8px}
@@ -109,6 +115,7 @@ td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.m{cursor:pointer}
 tr.m:hover td{background:var(--panel)}
+tr.m td.dl::after{content:"›";color:var(--soft);margin-left:4px}
 tr.on td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 td a{color:var(--p2);font-size:13px;margin-right:6px}
 .vermas{font:inherit;font-size:14px;border:1px solid var(--ink);background:none;color:inherit;border-radius:99px;padding:4px 12px;cursor:pointer;margin-left:6px}
@@ -117,14 +124,14 @@ td a{color:var(--p2);font-size:13px;margin-right:6px}
 .vars li{break-inside:avoid;padding:2px 0}
 .vars code,.res code{font:600 12px ui-monospace,Menlo,monospace;background:var(--panel);padding:0 4px;border-radius:4px}
 input[type=search]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--soft);border-radius:8px;width:min(100%,520px);background:var(--bg);color:var(--ink)}
-.res{margin-top:10px;font-size:14px}
+.res{margin-top:10px;font-size:14px;max-height:380px;overflow:auto}
 .res button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 2px;color:inherit;font:inherit;cursor:pointer}
 .res button:hover{background:var(--panel)}
 .muted{color:var(--soft);font-size:13px}
 .foot{color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
 .foot a{color:inherit}
 @media(max-width:900px){.x{grid-template-columns:repeat(2,minmax(0,1fr))}.top .wrap,.ficha{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.x{grid-template-columns:minmax(0,1fr)}.col{max-height:300px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 4px}.stack td::before{content:attr(data-l);color:var(--soft);font-size:12px}td.n{text-align:right}}
+@media(max-width:600px){.x{grid-template-columns:minmax(0,1fr)}.col{max-height:340px}table{font-size:13px}th,td{padding:6px 4px}.grid{grid-template-columns:minmax(112px,150px) repeat(var(--n),minmax(14px,1fr));min-width:calc(124px + var(--n) * 16px)}.stack thead{display:none}.stack tbody{display:block}.stack tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:10px 4px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0}.stack td.cod{order:1;flex-basis:100%;font-size:12px;color:var(--soft)}.stack td.mod{order:2;flex-basis:100%;font-weight:600}.stack td.uni{order:3;flex-basis:100%}.stack td.reg,.stack td.var{order:4;font-size:12px;color:var(--soft)}.stack td.reg::after{content:" registros"}.stack td.var::after{content:" variables"}.stack td.dl{order:5;margin-left:auto}.stack td.dl a{margin:0 0 0 10px}tr.on td{background:none}.stack tr.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}}
 </style>
 </head>
 <body>
@@ -170,23 +177,22 @@ input[type=search]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid
   <div class="mapa"><div class="grid" id="grid"></div></div>
 </div></section>
 
-<section class="band" id="explorador" style="padding-top:0"><div class="wrap">
-  <h2>Explorador</h2>
-  <div class="x">
-    <div class="col"><h3>Familia <small>nivel</small></h3><div class="lst" id="c-fam"></div></div>
-    <div class="col"><h3>Serie <small>subnivel</small></h3><div class="lst" id="c-ser"></div></div>
-    <div class="col"><h3>Año</h3><div class="lst"><div class="yrs" id="c-ani"></div></div></div>
-    <div class="col"><h3>Periodo <small>periodicidad</small></h3><div class="lst" id="c-per"></div></div>
-  </div>
-  <div class="ficha" id="ficha"></div>
-  <div class="pd" id="detalle"></div>
-</div></section>
-
 <section class="band" id="buscador" style="padding-top:0"><div class="wrap">
   <h2>Buscar una variable</h2>
   <p class="sub">Busca por nombre o descripción en los diccionarios disponibles (16 series, un año de referencia cada una). Ejemplos: hemoglobina, horas trabajadas, ingreso, P511A.</p>
   <input type="search" id="q" placeholder="Escribe al menos 3 letras" autocomplete="off">
   <div class="res" id="res"></div>
+</div></section>
+
+<section class="band" id="explorador" style="padding-top:0"><div class="wrap">
+  <h2>Explorador</h2>
+  <div class="x">
+    <div class="col"><h3>Familia <small>nivel</small></h3><div class="lst" id="c-fam"></div></div>
+    <div class="col"><h3>Serie <small>subnivel</small></h3><div class="lst" id="c-ser"></div></div>
+    <div class="col"><h3>Año <small>y periodo</small></h3><div class="lst"><div class="yrs" id="c-ani"></div><div id="c-per"></div></div></div>
+  </div>
+  <div class="ficha" id="ficha"></div>
+  <div class="pd" id="detalle"></div>
 </div></section>
 
 <footer class="band foot"><div class="wrap"><p style="margin:0 0 6px;color:var(--ink)">Elaborado por <b>Dante Baldeon Molleda</b>, Principal Data Scientist.</p><div id="pie">Fuente: portal de microdatos del INEI (<a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a>).</div></div></footer>
@@ -214,7 +220,7 @@ function init(){
   C.rango = [a0, a1];
   const r = $("desde"); r.min = a0; r.max = a1;
   const h = (location.hash.match(/^#desde-(\d{4})$/) || [])[1];
-  DESDE = h && +h >= a0 && +h <= a1 ? +h : a0;
+  DESDE = h && +h >= a0 && +h <= a1 ? +h : (matchMedia("(max-width: 600px)").matches ? a1 - 9 : a0);   // en celular, últimos 10 años
   $("pre").innerHTML = [["Todo", a0], ["2010", 2010], ["2015", 2015], ["2018", 2018], ["Últimos 5 años", a1 - 4]].map(t => `<button data-y="${t[1]}">${esc(t[0])}</button>`).join("");
   r.addEventListener("input", () => umbral(+r.value));
   $("menos").addEventListener("click", () => umbral(DESDE - 1));
@@ -269,7 +275,8 @@ function mapa(){
   const a0 = DESDE, a1 = C.rango[1], anios = []; for (let y = a0; y <= a1; y++) anios.push(y);
   const paso = anios.length > 20 ? 5 : anios.length > 10 ? 2 : 1;
   const g = $("grid"); g.style.setProperty("--n", anios.length);
-  let h = `<div class="h"></div>` + anios.map(y => `<div class="h">${(y % paso === 0 || y === a1 || y === a0) ? "’" + String(y).slice(2) : ""}</div>`).join("");
+  const lab = y => y % paso === 0 || ((y === a0 || y === a1) && !anios.some(z => z !== y && z % paso === 0 && Math.abs(z - y) < Math.max(2, paso / 2 + 1)));
+  let h = `<div class="h h0"></div>` + anios.map(y => `<div class="h">${lab(y) ? "’" + String(y).slice(2) : ""}</div>`).join("");
   C.ambitos.forEach(a => {
     const fs = famVis().filter(f => f.ambito === a.id); if (!fs.length) return;
     h += `<div class="lab amb" style="grid-column:1/-1">${esc(a.nombre)}</div>`;
@@ -388,15 +395,31 @@ function ficha(f, s, p){
   <div class="casos"><h4>Aplicaciones</h4>${(f.usos || []).map(c => `<p><b>${esc(c[0])}</b><span>${esc(c[1])}</span></p>`).join("")}</div>`;
 }
 
+const GRUPOS = [["Cuestionarios y formularios", /cuestionario|c[eé]dula|formulario|car[aá]tula|\b(F\d|M)\s+\d{4}$/i], ["Manuales e instructivos", /manual|instructivo|gu[ií]a/i],
+  ["Metodología e imputaciones", /metodol|dise[ñn]o|muestr|imputaci|deflact|relaciones l[oó]gicas|factor|expansi|nota|consistencia/i]];
+function documentos(docs){
+  if (!docs.length) return `<p class="muted">Sin documentos listados para este periodo en el catálogo.</p>`;
+  const a = d => `<a href="${DL}DocumentosZIP/${encodeURI(d[1])}">${esc(d[0])}</a>`;
+  const pri = docs.filter(d => /ficha|diccionario/i.test(d[0])), resto = docs.filter(d => !pri.includes(d));
+  if (docs.length <= 5) return `<div class="docs">${docs.map(d => a(d).replace("<a ", pri.includes(d) ? '<a class="pri" ' : "<a ")).join("")}</div>`;
+  // cada documento va al primer grupo que lo reconoce, revisando metodología antes que cuestionarios
+  // («Imputaciones para el Cuestionario…» es metodología); se muestran en el orden de GRUPOS
+  const de = d => [2, 1, 0].find(i => GRUPOS[i][1].test(d[0]));
+  const gs = GRUPOS.map(([t], i) => [t, resto.filter(d => de(d) === i)]), otros = resto.filter(d => de(d) == null);
+  if (otros.length) gs.push(["Otros documentos", otros]);
+  return `<div class="docs">${pri.map(d => a(d).replace("<a ", '<a class="pri" ')).join("")}</div>
+    <div class="dgs">${gs.filter(g => g[1].length).map(([t, ds]) => `<details><summary>${esc(t)} · ${ds.length}</summary><div class="docs">${ds.map(a).join("")}</div></details>`).join("")}</div>`;
+}
 function detalle(f, s, p){
-  const docs = (p.docs || []).map(d => `<a href="${DL}DocumentosZIP/${encodeURI(d[1])}">${esc(d[0])}</a>`).join("");
   const conVars = s.ref ? (s.ref[0] === st.ani && s.ref[1] === p.p ? "Pulsa un módulo para ver sus variables." : `Pulsa un módulo para ver sus variables (diccionario de ${esc(s.ref[0])}, ${esc(s.ref[1])}; la estructura suele repetirse entre años).`) : "Para esta serie no hay diccionario precargado: usa los documentos del periodo.";
+  const conReg = p.mods.some(m => m[3] != null);
   const rows = p.mods.map((m, i) => {
     const links = [["C", "CSV"], ["S", "SPSS"], ["T", "STATA"]].filter(t => (m[2] || "").includes(t[0])).map(t => `<a href="${DL}${t[1]}/${encodeURIComponent(m[0])}.zip">${t[1]}</a>`).join("");
-    return `<tr class="m${st.mod === m[0] ? " on" : ""}" data-i="${i}"><td data-l="Código">${esc(m[0].replace(/^\d+-/, ""))}</td><td data-l="Módulo">${esc(m[1])}</td><td data-l="Unidad">${m[5] ? esc(m[5]) + (m[6] === "i" ? `<span class="inf" title="Deducida de los identificadores del módulo; confírmala en el diccionario">inferida</span>` : "") : `<span class="muted">Por confirmar</span>`}</td><td class="n" data-l="Registros">${fmt(m[3])}</td><td class="n" data-l="Variables">${fmt(m[4])}</td><td data-l="Descarga">${links}</td></tr>`; }).join("");
-  $("detalle").innerHTML = `<div class="pdh"><h3 style="font-size:20px">${esc(s.nombre)} · ${esc(st.ani)} · ${esc(p.p)}</h3><span class="muted">${esc(p.per)}${p.cod ? " · código de encuesta " + esc(p.cod) : ""}</span></div>
-    ${docs ? `<div class="docs">${docs}</div>` : `<p class="muted">Sin documentos listados para este periodo en el catálogo.</p>`}
-    ${p.mods.length ? `<p class="muted">${conVars}</p><div class="scroll"><table class="stack"><thead><tr><th>Código</th><th>Módulo</th><th>Unidad</th><th style="text-align:right">Registros</th><th style="text-align:right">Variables</th><th>Descarga</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    const uni = m[5] ? esc(m[5]) + (m[6] === "i" ? `<span class="inf" title="Deducida de los identificadores del módulo; confírmala en el diccionario">inferida</span>` : "") : `<span class="muted">Por confirmar</span>`;
+    return `<tr class="m${st.mod === m[0] ? " on" : ""}" data-i="${i}"><td class="cod">${esc(m[0].replace(/^\d+-/, ""))}</td><td class="mod">${esc(m[1])}</td><td class="uni">${uni}</td>${conReg ? `<td class="n reg">${fmt(m[3])}</td>` : ""}<td class="n var">${fmt(m[4])}</td><td class="dl">${links}</td></tr>`; }).join("");
+  $("detalle").innerHTML = `<div class="pdh"><h3 style="font-size:19px">Documentos y módulos del periodo</h3></div>
+    ${documentos(p.docs || [])}
+    ${p.mods.length ? `<p class="muted">${conVars}${conReg ? "" : " Este periodo no tiene diccionario indexado, por eso no se muestra el número de registros."}</p><div class="scroll"><table class="stack"><thead><tr><th>Código</th><th>Módulo</th><th>Unidad</th>${conReg ? `<th style="text-align:right">Registros</th>` : ""}<th style="text-align:right">Variables</th><th>Descarga</th></tr></thead><tbody>${rows}</tbody></table></div>`
       : `<p>Este periodo se publicó después del catálogo base: tiene ${esc(p.nmods || "?")} módulo(s) y se descarga en el portal con el código ${esc(p.cod)}.${prevBtn(s, p)}</p>`}
     <div id="vars"></div>`;
   if (st.mod) verVars(s, st.mod);
