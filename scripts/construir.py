@@ -6,6 +6,7 @@ Orden de lectura del catálogo:
 Entradas
     datos/catalogo_portal.json      catálogo del portal del INEI (formato de inei-microdatos)
     índice de variables             el que trae inei-microdatos + datos/indice_variables.json.gz (si existe)
+    datos/registros.json            registros y nº de variables de los módulos sin diccionario (scripts/registros.py)
     scripts/familias.json           familias, series, fichas y aplicaciones (se edita a mano)
     scripts/unidades.json           unidad estadística revisada por serie y módulo (se edita a mano)
     scripts/cobertura.json          cobertura y nivel de inferencia por serie y periodicidad (se edita a mano)
@@ -114,6 +115,9 @@ def main():
         return sid
 
     regla = reglas_unidad()
+    # registros leídos de la cabecera de los archivos (scripts/registros.py) para módulos sin diccionario indexado
+    _r = json.load(open(DATOS / "registros.json", encoding="utf-8")) if (DATOS / "registros.json").exists() else {}
+    REG, NVAR = _r.get("registros", {}), _r.get("variables", {})
     lab2sid = {}
     for e in cat["catalog"]:
         sid = serie_de(e); se = series[sid]; lab2sid[(e["category"], fix(e["label"]))] = sid
@@ -131,32 +135,31 @@ def main():
                 for m, vi in zip(d["modules"], info):
                     code = m["csv_code"] or m["spss_code"] or m["stata_code"] or ""
                     fmts = "".join(f for f, k in (("C", "csv_code"), ("S", "spss_code"), ("T", "stata_code")) if m.get(k))
-                    n = int(vi["n_rows"]) if vi and str(vi.get("n_rows", "")).isdigit() else None
+                    n = int(vi["n_rows"]) if vi and str(vi.get("n_rows", "")).isdigit() else REG.get(m["csv_code"] or m["spss_code"] or m["stata_code"] or "")
                     names = [a["name"].lower() for a in vi["variables"]] if vi else []
                     ur = regla(sid, m["module_name"])
                     ui = unidad(names, n or 0, nh, m["module_name"]) if vi else None
-                    mods.append([code, fix(m["module_name"]), fmts, n, len(names) or None, ur or ui, "r" if ur else ("i" if ui else None)])
+                    nv = len(names) or NVAR.get(code)   # solo números exactos: diccionario del periodo o cabecera del archivo
+                    mods.append([code, fix(m["module_name"]), fmts, n, nv or None, ur or ui, "r" if ur else ("i" if ui else None)])
                 docs = [[fix(x["doc_name"]), x["zip_path"]] for x in (d.get("docs") or []) if x.get("zip_path")]
                 cod = d["modules"][0]["survey_code"] if d["modules"] else None
                 se["anios"].setdefault(y, []).append({"p": plf, "per": periodicidad(plf), "cod": cod, "mods": mods, "docs": docs})
 
-    # módulos sin diccionario: nº de variables (y unidad, si falta) del mismo módulo en el periodo más cercano,
-    # primero hacia atrás y luego hacia adelante; la unidad tomada así queda como inferida
+    # módulos sin unidad: la del mismo módulo en el periodo más cercano (primero hacia atrás, luego hacia adelante),
+    # marcada como inferida. El nº de variables NO se copia entre periodos: solo se muestra si es exacto.
     for se in series.values():
         anios = sorted(se["anios"])
         for y in anios:
             for p in se["anios"][y]:
                 for m in p["mods"]:
-                    if m[4] and m[5]: continue
+                    if m[5]: continue
                     num, nom = m[0].split("-", 1)[-1], llano(m[1])
                     orden = [a for a in reversed(anios) if a <= y] + [a for a in anios if a > y]
                     for yy in orden:
-                        par = next((mm for pp in se["anios"][yy] for mm in pp["mods"] if mm is not m and (mm[4] or mm[5])
+                        par = next((mm for pp in se["anios"][yy] for mm in pp["mods"] if mm is not m and mm[5]
                                     and (mm[0].split("-", 1)[-1] == num or llano(mm[1]) == nom)), None)
                         if par:
-                            if not m[4]: m[4] = par[4]
-                            if not m[5] and par[5]: m[5], m[6] = par[5], ("r" if par[6] == "r" and llano(par[1]) == nom else "i")
-                            if m[4] and m[5]: break
+                            m[5], m[6] = par[5], ("r" if par[6] == "r" and llano(par[1]) == nom else "i"); break
 
     # diccionario de un año de referencia por serie: el más reciente con variables (periodo anual si existe)
     (RAIZ / "vars").mkdir(exist_ok=True)

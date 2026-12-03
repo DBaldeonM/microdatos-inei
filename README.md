@@ -60,6 +60,8 @@ datos/cambios_<fecha>.md    resumen de lo nuevo en cada actualización
 scripts/familias.json       familias, series, fichas y aplicaciones (se edita a mano)
 scripts/unidades.json       unidad estadística revisada por serie y módulo (se edita a mano)
 scripts/cobertura.json      cobertura y nivel de inferencia por serie y periodicidad (se edita a mano)
+scripts/registros.py        lee el número de registros y de variables de los módulos sin diccionario (cabecera del archivo STATA o SPSS)
+datos/registros.json        resultado de registros.py
 scripts/construir.py        arma catalogo.json y vars/ a partir de datos/ y familias.json
 scripts/actualizar.py       vuelve a leer el portal y reconstruye todo
 requirements.txt            dependencias de Python
@@ -94,6 +96,7 @@ Para hacerlo con Claude, usa el prompt de [`PROMPT_ACTUALIZAR.md`](PROMPT_ACTUAL
 ## Limitaciones
 
 - La **unidad estadística** de cada módulo sale, en este orden, de: (1) `scripts/unidades.json`, revisado con las fichas técnicas, los cuestionarios y los diccionarios del INEI (incluye la población del módulo, por ejemplo «Persona de 14 años a más»); (2) las columnas de identificación y el número de filas del diccionario, y (3) el mismo módulo en el periodo más cercano. Las de (2) y (3) se marcan como **inferidas** en la página, y las que ninguna fuente resuelve quedan «Por confirmar» (unos 300 de 6 158 módulos, sobre todo de encuestas especializadas sin diccionario).
+- El **número de registros y de variables** viene del diccionario indexado del periodo o, si no hay, de la cabecera del archivo principal del módulo en el portal (`scripts/registros.py`, que lee solo unos KB por módulo). Nunca se copia de otro periodo: cuando no se puede leer, la celda queda vacía.
 - En módulos con varios archivos (por ejemplo, la ENDES), la unidad describe el archivo principal; la ficha lo indica cuando hay archivos con otra unidad.
 - La **cobertura** y el nivel de inferencia vienen de las fichas técnicas citadas en `scripts/cobertura.json` (año indicado); el diseño puede cambiar entre ediciones. Las series sin texto propio muestran el de su familia.
 - Los **diccionarios** son de un año de referencia por serie; la estructura suele repetirse entre años, pero puede cambiar.

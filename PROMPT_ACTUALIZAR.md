@@ -14,7 +14,9 @@ Actualiza el catálogo de microdatos del INEI de este repositorio (carpeta conec
    (o si conviene una familia nueva), con su nombre corto, tipo (Principal, Histórica, Panel, Censo, Registro,
    Derivada, Especializada o Módulo especial) y un patrón que reconozca su nombre en el portal. Espera mi
    visto bueno, agrégalas y corre python scripts/actualizar.py --solo-construir.
-4. Pregúntame si quiero actualizar también los diccionarios de variables (python scripts/actualizar.py --variables).
+4. Corre python scripts/registros.py (lee el número de registros y de variables de los módulos nuevos, unos segundos por módulo)
+   y luego python scripts/actualizar.py --solo-construir.
+   Pregúntame si quiero actualizar también los diccionarios de variables (python scripts/actualizar.py --variables).
    Avísame que descarga los módulos uno a uno y puede tardar horas.
 5. Revisa que las fichas de scripts/familias.json sigan siendo ciertas (periodicidad, años, coberturas) y
    propón cambios solo donde los datos nuevos los contradigan.

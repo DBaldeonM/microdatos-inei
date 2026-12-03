@@ -413,10 +413,11 @@ function documentos(docs){
 function detalle(f, s, p){
   const conVars = s.ref ? (s.ref[0] === st.ani && s.ref[1] === p.p ? "Pulsa un módulo para ver sus variables." : `Pulsa un módulo para ver sus variables (diccionario de ${esc(s.ref[0])}, ${esc(s.ref[1])}; la estructura suele repetirse entre años).`) : "Para esta serie no hay diccionario precargado: usa los documentos del periodo.";
   const conReg = p.mods.some(m => m[3] != null);
+  const reg = m => m[3] != null ? fmt(m[3]) : "";   // sin dato del periodo: celda vacía
   const rows = p.mods.map((m, i) => {
     const links = [["C", "CSV"], ["S", "SPSS"], ["T", "STATA"]].filter(t => (m[2] || "").includes(t[0])).map(t => `<a href="${DL}${t[1]}/${encodeURIComponent(m[0])}.zip">${t[1]}</a>`).join("");
     const uni = m[5] ? esc(m[5]) + (m[6] === "i" ? `<span class="inf" title="Deducida de los identificadores del módulo; confírmala en el diccionario">inferida</span>` : "") : `<span class="muted">Por confirmar</span>`;
-    return `<tr class="m${st.mod === m[0] ? " on" : ""}" data-i="${i}"><td class="cod">${esc(m[0].replace(/^\d+-/, ""))}</td><td class="mod">${esc(m[1])}</td><td class="uni">${uni}</td>${conReg ? `<td class="n reg">${fmt(m[3])}</td>` : ""}<td class="n var">${fmt(m[4])}</td><td class="dl">${links}</td></tr>`; }).join("");
+    return `<tr class="m${st.mod === m[0] ? " on" : ""}" data-i="${i}"><td class="cod">${esc(m[0].replace(/^\d+-/, ""))}</td><td class="mod">${esc(m[1])}</td><td class="uni">${uni}</td>${conReg ? `<td class="n reg">${reg(m)}</td>` : ""}<td class="n var">${fmt(m[4])}</td><td class="dl">${links}</td></tr>`; }).join("");
   $("detalle").innerHTML = `<div class="pdh"><h3 style="font-size:19px">Documentos y módulos del periodo</h3></div>
     ${documentos(p.docs || [])}
     ${p.mods.length ? `<p class="muted">${conVars}${conReg ? "" : " Este periodo no tiene diccionario indexado, por eso no se muestra el número de registros."}</p><div class="scroll"><table class="stack"><thead><tr><th>Código</th><th>Módulo</th><th>Unidad</th>${conReg ? `<th style="text-align:right">Registros</th>` : ""}<th style="text-align:right">Variables</th><th>Descarga</th></tr></thead><tbody>${rows}</tbody></table></div>`
