@@ -26,9 +26,10 @@ Cada base se ubica en seis pasos:
 
 La página tiene:
 
+- **Para qué sirve:** aplicaciones del catálogo (política pública, investigación, docencia, periodismo y sociedad civil, sector privado, gestión de datos) y cómo leerlo.
 - **Mapa de cobertura:** cada familia por año, con el color de su periodicidad. Se despliegan las series de una familia o de todas a la vez.
 - **Desde el año:** oculta las bases cuya última edición es anterior al año elegido, para centrarse en lo reciente. El año se puede compartir en el enlace, por ejemplo `index.html#desde-2018`.
-- **Explorador:** familia › serie › año › periodo. Muestra la ficha de la familia (qué mide, unidades, cobertura, periodicidad, advertencias y usos posibles), los documentos del periodo (ficha técnica, cuestionarios, diccionarios) y la tabla de módulos.
+- **Explorador:** familia › serie › año › periodo. Muestra la ficha de la familia (qué mide, unidades, cobertura, periodicidad, advertencias y aplicaciones de esa familia), los documentos del periodo (ficha técnica, cuestionarios, diccionarios) y la tabla de módulos.
 - **Buscador de variables:** por nombre o descripción (por ejemplo, «hemoglobina» o «P511A»), lleva al módulo donde está la variable.
 
 ## Para qué sirve
@@ -56,7 +57,7 @@ vars/<serie>.json           diccionarios de variables por serie (lo genera scrip
 datos/catalogo_portal.json  lectura del portal del INEI (encuestas, años, periodos, módulos, documentos)
 datos/indice_variables.json.gz   variables leídas con actualizar.py --variables (aparece después de usarlo)
 datos/cambios_<fecha>.md    resumen de lo nuevo en cada actualización
-scripts/familias.json       familias, series, fichas y usos posibles (se edita a mano)
+scripts/familias.json       familias, series, fichas y aplicaciones (se edita a mano)
 scripts/construir.py        arma catalogo.json y vars/ a partir de datos/ y familias.json
 scripts/actualizar.py       vuelve a leer el portal y reconstruye todo
 requirements.txt            dependencias de Python
@@ -91,5 +92,6 @@ Para hacerlo con Claude, usa el prompt de [`PROMPT_ACTUALIZAR.md`](PROMPT_ACTUAL
 ## Limitaciones
 
 - La **unidad estadística** de cada módulo se infiere de sus columnas de identificación; confírmala en el diccionario del INEI.
+- Los módulos que el INEI publica **sin diccionario** toman su unidad y su número de variables del mismo módulo en el periodo anterior más cercano.
 - Los **diccionarios** son de un año de referencia por serie; la estructura suele repetirse entre años, pero puede cambiar.
-- Las **fichas** de cada familia (qué mide, unidades, cobertura y usos posibles) son un resumen propio; ante dudas, manda la ficha técnica del INEI.
+- Las **fichas** de cada familia (qué mide, unidades, cobertura y aplicaciones) son un resumen propio; ante dudas, manda la ficha técnica del INEI.

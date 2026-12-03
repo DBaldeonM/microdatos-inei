@@ -34,9 +34,17 @@ h1{font-size:clamp(32px,4.4vw,48px)}
 .kpis div{border-top:2px solid currentColor;padding-top:6px}
 .kpis b{display:block;font:600 clamp(26px,3vw,34px)/1 Outfit,sans-serif}
 .kpis span{font-size:13px}
-.ruta{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;font-size:13px}
-.ruta span{background:color-mix(in srgb,var(--skyink) 12%,transparent);padding:3px 9px;border-radius:99px}
-.ruta i{font-style:normal;opacity:.7}
+.ruta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:8px 0 0}
+.ruta span{background:var(--panel);border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+.ruta i{font-style:normal;color:var(--soft)}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 26px}
+.apps div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.apps h3{font-size:16px;margin:0 0 6px;color:var(--ink)}
+.apps p{margin:0;font-size:14px;color:var(--soft);line-height:1.45}
+.leer h3{font-size:17px}
+.leer p{margin:6px 0 0;color:var(--soft);font-size:14px}
+@media(max-width:900px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.apps{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:clamp(22px,2.6vw,28px)}
 .sub{color:var(--soft);margin:6px 0 14px;max-width:80ch}
 .leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-bottom:10px}
@@ -123,13 +131,30 @@ input[type=search]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid
 <header class="band top"><div class="wrap">
   <div>
     <h1>Microdatos del INEI, del ámbito a la variable</h1>
-    <p class="lede">Cada base se ubica en seis pasos. Elige una familia en el mapa o en el explorador y baja hasta el módulo y sus variables.</p>
-    <div class="ruta" aria-label="Orden de lectura"><span>Ámbito</span><i>›</i><span>Familia (nivel)</span><i>›</i><span>Serie (subnivel)</span><i>›</i><span>Año</span><i>›</i><span>Periodo (periodicidad)</span><i>›</i><span>Módulo › variables</span></div>
+    <p class="lede">El portal del INEI publica más de sesenta encuestas y censos, pero saber qué contiene cada uno obliga a recorrerlos uno por uno. Este catálogo los reúne en una sola vista, de lo general al dato.</p>
   </div>
   <div class="kpis" id="kpis"><div><b>…</b><span>cargando el catálogo</span></div></div>
 </div></header>
 
-<section class="band" id="cobertura"><div class="wrap">
+<section class="band" id="para-que-sirve"><div class="wrap">
+  <h2>Para qué sirve</h2>
+  <p class="sub">Antes de usar una base hay que saber qué datos existen, desde cuándo, con qué frecuencia y qué contienen. El catálogo responde esas cuatro preguntas para todo el portal.</p>
+  <div class="apps">
+    <div><h3>Política pública</h3><p>Qué indicadores tienen series continuas y comparables, desde cuándo y dónde hay cortes de metodología.</p></div>
+    <div><h3>Investigación</h3><p>En qué encuesta, módulo y año está una variable, y si permite seguir a los mismos hogares en el tiempo.</p></div>
+    <div><h3>Docencia</h3><p>Casos con datos reales del Perú, con la unidad estadística y el número de registros a la vista.</p></div>
+    <div><h3>Periodismo y sociedad civil</h3><p>La fuente oficial de un dato, con su documentación y descarga directa desde el INEI.</p></div>
+    <div><h3>Sector privado</h3><p>Dimensionar mercados (gasto de los hogares, empleo por ciudad, empresas por sector) con fuentes oficiales.</p></div>
+    <div><h3>Gestión de datos</h3><p>Cobertura, vacíos y continuidad del sistema estadístico: temas con una sola edición o series que se interrumpen.</p></div>
+  </div>
+  <div class="leer">
+    <h3>Cómo leerlo</h3>
+    <div class="ruta" aria-label="Orden de lectura"><span>Ámbito</span><i>›</i><span>Familia</span><i>›</i><span>Serie</span><i>›</i><span>Año</span><i>›</i><span>Periodo</span><i>›</i><span>Módulo</span><i>›</i><span>Variables</span></div>
+    <p>Empieza por el mapa para ver qué hay y desde cuándo; luego baja en el explorador hasta el módulo y sus variables, o búscalas por nombre.</p>
+  </div>
+</div></section>
+
+<section class="band" id="cobertura" style="padding-top:0"><div class="wrap">
   <h2 id="t-mapa">Qué hay y desde cuándo</h2>
   <p class="sub">Mueve el año de inicio para quedarte solo con las bases que tienen datos desde ese año. Una fila por familia; ábrela para ver sus series. Cada celda es un año con microdatos, con el color de su periodicidad más fina. Pulsa una celda para abrirla abajo.</p>
   <div class="umbral" role="group" aria-labelledby="l-desde">
@@ -164,7 +189,7 @@ input[type=search]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid
   <div class="res" id="res"></div>
 </div></section>
 
-<footer class="band foot"><div class="wrap"><p style="margin:0 0 6px;color:var(--ink)">Elaborado por <b>Dante Baldeon Molleda</b>, Principal Data Scientist.</p><div id="pie">Fuente: portal de microdatos del INEI, <a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a>.</div></div></footer>
+<footer class="band foot"><div class="wrap"><p style="margin:0 0 6px;color:var(--ink)">Elaborado por <b>Dante Baldeon Molleda</b>, Principal Data Scientist.</p><div id="pie">Fuente: portal de microdatos del INEI (<a href="https://proyectos.inei.gob.pe/microdatos/">proyectos.inei.gob.pe/microdatos</a>).</div></div></footer>
 
 <script>
 {
@@ -198,7 +223,9 @@ function init(){
   addEventListener("hashchange", () => { const m = location.hash.match(/^#desde-(\d{4})$/); if (m && +m[1] !== DESDE) umbral(+m[1], true); });
   control();
   $("leg").innerHTML = PER.map(p => `<span><i class="sw" style="background:var(${p[1]})"></i>${esc(p[0])}</span>`).join("");
-  $("pie").insertAdjacentHTML("beforeend", ` Catálogo leído el ${esc(C.leido)} y completado con lo publicado hasta el ${esc(C.actualizado)}. La unidad de cada módulo se infiere de sus identificadores; confírmala en el diccionario. En los periodos publicados después de mayo de 2026, la unidad y el número de variables se toman del mismo módulo del año anterior.`);
+  const [fa, fm, fd] = (C.actualizado || "").split("-").map(Number);
+  const MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  $("pie").insertAdjacentHTML("beforeend", (fa ? `<br>Actualizado al ${fd} de ${MES[fm - 1]} de ${fa}.` : "") + "<br>La unidad estadística de cada módulo es referencial; confírmala en el diccionario del INEI.");
   mapa();
   elegir({fam: "enaho"});
   $("q").addEventListener("input", buscar);
@@ -324,7 +351,7 @@ function ficha(f, s){
     </dl>
     <div class="ojo"><b>Ojo:</b> ${esc(f.ojo)}</div>
   </div>
-  <div class="casos"><h4>Usos posibles</h4>${(f.usos || []).map(c => `<p><b>${esc(c[0])}</b><span>${esc(c[1])}</span></p>`).join("")}
+  <div class="casos"><h4>Aplicaciones de esta familia</h4>${(f.usos || []).map(c => `<p><b>${esc(c[0])}</b><span>${esc(c[1])}</span></p>`).join("")}
     <p class="muted" style="display:block;margin-top:10px">${serVis(f).length} de ${f.series.length} serie(s) con datos desde ${DESDE}: ${serVis(f).map(x => esc(x.nombre)).join(" · ")}</p></div>`;
 }
 
