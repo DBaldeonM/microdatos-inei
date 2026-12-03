@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Catálogo de los microdatos del INEI ordenado por ámbito, familia, serie, año, periodo, módulo y variables.">
 <meta name="author" content="Dante Baldeon Molleda">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1726">
 <title>Catálogo de microdatos INEI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,9 +17,9 @@
    COLOUR banda cielo #4fb3e8, blanco, tinta #10223a, naranja #ff7a1a para lo seleccionado; noche #0b1726
    TYPE Outfit 600 + Inter
    LAYOUT laptop: banda con título y cifras, mapa a todo el ancho, luego explorador en columnas; teléfono: todo apilado */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--soft:light-dark(#5a6b80,#9fb0c4);--line:light-dark(#dbe3ec,#22364d);--panel:light-dark(#f4f8fb,#102238);--sky:light-dark(#4fb3e8,#1d5f8a);--skyink:light-dark(#0b2236,#ffffff);--acc:#ff7a1a;
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--soft:light-dark(#5a6b80,#9fb0c4);--line:light-dark(#dbe3ec,#22364d);--panel:light-dark(#f4f8fb,#102238);--sky:light-dark(#4fb3e8,#1d5f8a);--skyink:light-dark(#0b2236,#ffffff);--acc:#ff7a1a;
 --p1:light-dark(#1f9d6b,#3fc48c);--p2:light-dark(#2f7fc1,#5fb0ee);--p3:light-dark(#8cc8ec,#2f6f9c);--p4:light-dark(#ff7a1a,#ff9447);--p5:light-dark(#9aa7b6,#61758c);--p6:light-dark(#c9b6e4,#7d68a6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}   /* siempre en oscuro */
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
