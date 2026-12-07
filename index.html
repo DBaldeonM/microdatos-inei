@@ -125,7 +125,14 @@ td a{color:var(--p2);font-size:13px;margin-right:6px}
 .vars li{break-inside:avoid;padding:2px 0}
 .vars code,.res code{font:600 12px ui-monospace,Menlo,monospace;background:var(--panel);padding:0 4px;border-radius:4px}
 input[type=search]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--soft);border-radius:8px;width:min(100%,520px);background:var(--bg);color:var(--ink)}
-.res{margin-top:10px;font-size:14px;max-height:380px;overflow:auto}
+.res{margin-top:10px;font-size:14px;max-height:560px;overflow:auto}
+.res .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.res .chips button{display:inline-block;width:auto;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px}
+.res .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res .rg{font-size:13px;color:var(--soft);padding:12px 2px 4px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.res .rg b{color:var(--ink);font-weight:600}
+.res .an{display:block;font-size:12px;color:var(--soft)}
+.res mark{background:color-mix(in srgb,var(--acc) 35%,transparent);color:inherit;border-radius:2px}
 .res button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:6px 2px;color:inherit;font:inherit;cursor:pointer}
 .res button:hover{background:var(--panel)}
 .muted{color:var(--soft);font-size:13px}
@@ -183,8 +190,9 @@ input[type=search]{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid
 
 <section class="band" id="buscador" style="padding-top:0"><div class="wrap">
   <h2>Buscar una variable</h2>
-  <p class="sub">Busca por nombre o descripción en los diccionarios disponibles (16 series, un año de referencia cada una). Ejemplos: hemoglobina, horas trabajadas, ingreso, P511A.</p>
-  <input type="search" id="q" placeholder="Escribe al menos 3 letras" autocomplete="off">
+  <p class="sub">Busca en todas las bases del catálogo, en todos los años, por el nombre de la variable o su descripción. No distingue tildes ni mayúsculas; con varias palabras muestra las variables que las contienen todas. Ejemplos: cáncer, hemoglobina, horas trabajadas, ingreso, P511A.</p>
+  <input type="search" id="q" placeholder="Escribe al menos 3 letras" autocomplete="off" aria-describedby="q-nota">
+  <p class="muted" id="q-nota" style="margin:6px 0 0"></p>
   <div class="res" id="res"></div>
 </div></section>
 
@@ -458,24 +466,45 @@ function verVars(s, code, nombre){
   }).catch(() => { box.innerHTML = `<div class="vars"><p>No se pudo leer el diccionario.</p></div>`; });
 }
 
-let tq;
+// Buscador en todas las bases: buscar/<familia>.json (una fila por variable de cada módulo, con sus años)
+const llano = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const ACC = {a: "aáàäâ", e: "eéèëê", i: "iíìïî", o: "oóòöô", u: "uúùüû", n: "nñ"};
+const patron = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[aeioun]/g, c => `[${ACC[c]}]`);
+let IDX = null, IDXP = null, tq, FILTRO = null;
+function indice(){
+  if (IDXP) return IDXP;
+  IDXP = Promise.all(C.familias.map(f => fetch("buscar/" + f.id + ".json").then(r => r.ok ? r.json() : null).catch(() => null).then(d => [f, d])))
+    .then(all => { IDX = []; all.forEach(([f, d]) => { if (!d) return; d.e.forEach(e => IDX.push({f: f.id, s: d.s[e[2]], m: d.m[e[3]], n: e[0], l: e[1], a: e[4], y: e[5], p: e[6], c: e[7], t: llano(e[0] + " " + e[1] + " " + (e[8] || ""))})); });
+      const orden = {}; C.familias.forEach((f, i) => f.series.forEach((s, j) => orden[s.id] = i * 1000 + j));
+      IDX.sort((x, y) => orden[x.s] - orden[y.s] || x.m.localeCompare(y.m) || x.n.localeCompare(y.n));
+      $("q-nota").textContent = `${fmt(IDX.length)} variables de ${new Set(IDX.map(x => x.s)).size} series.` + (C.buscador && C.buscador.sin_leer ? ` Cubre ${Math.round(100 * (1 - C.buscador.sin_leer / C.buscador.modulos))}% de los módulos del catálogo; ${fmt(C.buscador.sin_leer)} aún no tienen nombres de variables legibles en el portal del INEI.` : " Cubre todos los módulos del catálogo.");
+      return IDX; });
+  return IDXP;
+}
 function buscar(){
   clearTimeout(tq); tq = setTimeout(async () => {
-    const q = $("q").value.trim().toLowerCase(), res = $("res");
-    if (q.length < 3) { res.innerHTML = ""; return; }
-    const ids = Object.values(SER).filter(s => s.ref && activa(s)).map(s => s.id);
-    res.innerHTML = `<p class="muted">Buscando en ${ids.length} diccionarios…</p>`;
-    const all = await Promise.all(ids.map(id => cargar(id).then(d => [id, d]).catch(() => [id, null])));
-    const out = [];
-    all.forEach(([id, d]) => { if (!d) return; Object.entries(d.mods).forEach(([code, m]) => m.v.forEach(v => {
-      if (v[0].toLowerCase().includes(q) || v[1].toLowerCase().includes(q)) out.push([id, code, m.nombre, v, d]); })); });
-    if (!out.length) { res.innerHTML = `<p class="muted">Sin resultados para “${esc(q)}”.</p>`; return; }
-    res.innerHTML = `<p class="muted">${fmt(out.length)} coincidencias${out.length > 200 ? "; se muestran 200" : ""}.</p>` + out.slice(0, 200).map((r, i) => {
-      const s = SER[r[0]], f = FAM[s.fam];
-      return `<button data-i="${i}"><code>${esc(r[3][0])}</code> ${esc(r[3][1])}<br><span class="muted">${esc(f.sigla)} › ${esc(s.nombre)} › ${esc(r[4].anio)} › ${esc(r[2])}</span></button>`; }).join("");
-    res.onclick = e => { const b = e.target.closest("button[data-i]"); if (!b) return; const r = out[+b.dataset.i], s = SER[r[0]];
-      const per = s.anios[r[4].anio].findIndex(p => p.p === r[4].periodo);
-      abiertas.add(s.fam); elegir({fam: s.fam, ser: s.id, ani: r[4].anio, per: per < 0 ? null : per, mod: s.anios[r[4].anio][per < 0 ? 0 : per].mods.find(m => m[0].replace(/^\d+-/, "") === r[1].replace(/^\d+-/, ""))?.[0] || null}); ir(); };
+    const q = $("q").value.trim(), res = $("res"), toks = llano(q).split(/\s+/).filter(Boolean);
+    if (llano(q).replace(/\s/g, "").length < 3) { res.innerHTML = ""; return; }
+    if (!IDX) res.innerHTML = `<p class="muted">Cargando el índice de variables (solo la primera vez)…</p>`;
+    await indice();
+    if ($("q").value.trim() !== q) return;
+    const hall = IDX.filter(x => activa(SER[x.s]) && toks.every(t => x.t.includes(t)));
+    if (!hall.length) { res.innerHTML = `<p class="muted">Sin resultados para “${esc(q)}”.</p>`; return; }
+    const porF = {}; hall.forEach(x => porF[x.f] = (porF[x.f] || 0) + 1);
+    if (FILTRO && !porF[FILTRO]) FILTRO = null;
+    const ver = FILTRO ? hall.filter(x => x.f === FILTRO) : hall, max = 300;
+    const re = new RegExp("(" + toks.map(patron).join("|") + ")", "gi"), hl = s => esc(s).replace(re, "<mark>$1</mark>");
+    let h = `<p class="muted">${fmt(hall.length)} variables en ${Object.keys(porF).length} familia(s)${ver.length > max ? `; se muestran las primeras ${max}${FILTRO ? "" : ": elige una familia o agrega palabras para acotar"}` : ""}.</p>`;
+    h += `<div class="chips"><button data-f="" aria-pressed="${!FILTRO}">Todas · ${fmt(hall.length)}</button>` + C.familias.filter(f => porF[f.id]).map(f => `<button data-f="${esc(f.id)}" aria-pressed="${FILTRO === f.id}">${esc(f.sigla)} · ${fmt(porF[f.id])}</button>`).join("") + `</div>`;
+    let g = "";
+    ver.slice(0, max).forEach((x, i) => { const s = SER[x.s], f = FAM[x.f], a = C.ambitos.find(z => z.id === f.ambito), k = x.s + "|" + x.m;
+      if (k !== g) { g = k; h += `<div class="rg">${esc(a ? a.nombre : "")} › <b>${esc(f.sigla)}</b> › ${esc(s.nombre)} › <b>${esc(x.m)}</b></div>`; }
+      h += `<button data-i="${i}"><code>${hl(x.n)}</code> ${hl(x.l || "(sin descripción)")}<span class="an">Años: ${esc(x.a)}</span></button>`; });
+    res.innerHTML = h;
+    res.onclick = e => { const fb = e.target.closest("button[data-f]"); if (fb) { FILTRO = fb.dataset.f || null; buscar(); return; }
+      const b = e.target.closest("button[data-i]"); if (!b) return; const x = ver[+b.dataset.i], s = SER[x.s];
+      const ps = s.anios[x.y] || [], per = ps.findIndex(p => p.p === x.p);
+      abiertas.add(x.f); elegir({fam: x.f, ser: x.s, ani: x.y, per: per < 0 ? null : per, mod: x.c}); ir(); };
   }, 250);
 }
 }

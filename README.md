@@ -11,7 +11,7 @@ El portal del INEI publica más de sesenta encuestas y censos, pero saber qué c
 - **Mapa de cobertura:** qué encuestas hay y desde qué año, con su periodicidad (trimestre móvil, trimestral, anual, panel o por ámbito geográfico). Puedes filtrar desde un año.
 - **Explorador:** para cada serie, año y periodo, una ficha con la periodicidad, las unidades estadísticas de sus módulos y la cobertura (nivel para el que valen los resultados).
 - **Documentos y módulos:** ficha técnica, diccionario y cuestionarios del periodo, y la tabla de módulos con su unidad, número de registros y de variables, y descarga directa desde el INEI en CSV, SPSS o STATA.
-- **Buscador de variables:** por nombre o descripción en los diccionarios disponibles.
+- **Buscador de variables:** busca en todas las bases y todos los años por el nombre de la variable o su descripción (sin importar tildes ni mayúsculas, con varias palabras). Muestra dónde está cada variable (ámbito › familia › serie › módulo) y en qué años aparece.
 
 ## Para qué sirve
 
